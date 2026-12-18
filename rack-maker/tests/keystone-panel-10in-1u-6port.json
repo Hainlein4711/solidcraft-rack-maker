@@ -1,0 +1,5 @@
+{
+  "entry": "keystone-panel",
+  "params": { "rack_size": "10in", "units": 1, "ports": 6 },
+  "expect": { "model": { "body_count": 1 } }
+}

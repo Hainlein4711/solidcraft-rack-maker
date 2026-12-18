@@ -1,0 +1,132 @@
+#![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
+
+mod blank_panel;
+mod common;
+mod keystone_panel;
+mod rack_ears;
+mod shelf_tray;
+
+#[cfg(target_arch = "wasm32")]
+mod component {
+    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+
+    use craft::plugin::commands;
+    use craft::plugin::types::{FieldFailure, PluginError};
+    use exports::craft::plugin::entry::Guest;
+    use serde_json::{Value, json};
+
+    use crate::blank_panel;
+    use crate::common::{self, PlanError, Step};
+    use crate::keystone_panel;
+    use crate::rack_ears;
+    use crate::shelf_tray;
+
+    struct Plugin;
+
+    impl Guest for Plugin {
+        fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            let params: Value =
+                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
+            match entry.as_str() {
+                "blank-panel" => run_blank(&params),
+                "keystone-panel" => run_keystone(&params),
+                "shelf-tray" => run_tray(&params),
+                "rack-ears" => run_ears(&params),
+                other => Err(invalid("entry", format!("unknown entry: {other}"))),
+            }
+        }
+    }
+
+    fn run_steps(steps: &[Step], fallbacks: &[&str]) -> Result<Vec<String>, PluginError> {
+        let mut names: Vec<String> = fallbacks.iter().map(|s| (*s).to_string()).collect();
+        let mut sketch = Value::Null;
+        for step in steps {
+            let mut call = step.params.clone();
+            let target = names.get(step.part).cloned().unwrap_or_default();
+            if !step.creates && !step.uses_sketch && step.command.starts_with("solid.") {
+                call["targets"] = json!([target]);
+            }
+            if step.uses_sketch {
+                if call.get("sketch").is_some_and(Value::is_null) || step.command.starts_with("sketch.") {
+                    call["sketch"] = sketch.clone();
+                }
+                if step.command == "solid.extrude" {
+                    call["targets"] = json!([target]);
+                }
+            }
+            let reply = commands::run(step.command, &call.to_string())?;
+            if step.creates
+                && let Some(slot) = names.get_mut(step.part)
+            {
+                *slot = created(&reply, slot);
+            }
+            if step.command == "sketch.create" {
+                sketch = parse(&reply)?.get("sketch").cloned().unwrap_or(Value::Null);
+            }
+        }
+        Ok(names)
+    }
+
+    fn run_blank(params: &Value) -> Result<String, PluginError> {
+        let r = blank_panel::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bodies = if r.split_halves {
+            run_steps(&blank_panel::steps(&r, origin), &[blank_panel::LEFT, blank_panel::RIGHT])?
+        } else {
+            run_steps(&blank_panel::steps(&r, origin), &[blank_panel::BODY])?
+        };
+        Ok(blank_panel::reply(&r, &bodies).to_string())
+    }
+
+    fn run_keystone(params: &Value) -> Result<String, PluginError> {
+        let r = keystone_panel::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bodies = run_steps(&keystone_panel::steps(&r, origin), &[keystone_panel::BODY])?;
+        Ok(keystone_panel::reply(&r, &bodies[0]).to_string())
+    }
+
+    fn run_tray(params: &Value) -> Result<String, PluginError> {
+        let r = shelf_tray::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bodies = run_steps(&shelf_tray::steps(&r, origin), &[shelf_tray::BODY])?;
+        Ok(shelf_tray::reply(&r, &bodies[0]).to_string())
+    }
+
+    fn run_ears(params: &Value) -> Result<String, PluginError> {
+        let r = rack_ears::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bodies = run_steps(&rack_ears::steps(&r, origin), &[rack_ears::LEFT_EAR, rack_ears::RIGHT_EAR])?;
+        Ok(rack_ears::reply(&r, &bodies[0], &bodies[1]).to_string())
+    }
+
+    fn created(reply: &str, fallback: &str) -> String {
+        serde_json::from_str::<Value>(reply)
+            .ok()
+            .and_then(|v| {
+                v.get("created_bodies")?
+                    .get(0)?
+                    .as_str()
+                    .map(str::to_string)
+            })
+            .unwrap_or_else(|| fallback.to_string())
+    }
+
+    fn parse(text: &str) -> Result<Value, PluginError> {
+        serde_json::from_str(text).map_err(|e| invalid("reply", e.to_string()))
+    }
+
+    fn from_plan(e: PlanError) -> PluginError {
+        match e {
+            PlanError::Field { field, reason } => invalid(field, reason),
+        }
+    }
+
+    fn invalid(field: &str, reason: impl Into<String>) -> PluginError {
+        PluginError::InvalidInput(FieldFailure {
+            field: field.into(),
+            reason: reason.into(),
+        })
+    }
+
+    export!(Plugin);
+}

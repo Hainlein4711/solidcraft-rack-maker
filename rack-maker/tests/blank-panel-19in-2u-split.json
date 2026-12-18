@@ -1,0 +1,5 @@
+{
+  "entry": "blank-panel",
+  "params": { "rack_size": "19in", "units": 2, "vent_style": "slots", "split_halves": true },
+  "expect": { "model": { "body_count": 2 } }
+}

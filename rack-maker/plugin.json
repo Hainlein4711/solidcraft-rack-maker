@@ -1,0 +1,263 @@
+{
+  "id": "rack-maker",
+  "name": "Rack Maker",
+  "version": "0.1.0",
+  "min_host_version": "0.57.0",
+  "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels (with 19\" split option), keystone patch panels, shelf trays, and rack ears.",
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "rack-maker.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "sketch.create",
+      "sketch.rectangle.two_point",
+      "sketch.finish",
+      "solid.extrude"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Rack Maker",
+        "entries": ["blank-panel", "keystone-panel", "shelf-tray", "rack-ears"]
+      }
+    ],
+    "entries": [
+      {
+        "name": "blank-panel",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "10\" / 19\" Rack Blank Panel",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "rack_size": {
+              "type": "string",
+              "title": "Rack width",
+              "default": "10in",
+              "oneOf": [
+                { "const": "10in", "title": "10 inch (254 mm)" },
+                { "const": "19in", "title": "19 inch (482.6 mm)" }
+              ]
+            },
+            "units": {
+              "type": "integer",
+              "title": "Rack units (U)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Faceplate thickness (mm)",
+              "default": 3.0,
+              "minimum": 1.6,
+              "maximum": 8.0
+            },
+            "rib_depth": {
+              "type": "number",
+              "title": "Rear stiffening rib depth (mm)",
+              "default": 8.0,
+              "minimum": 0.0,
+              "maximum": 25.0
+            },
+            "vent_style": {
+              "type": "string",
+              "title": "Ventilation",
+              "default": "slots",
+              "oneOf": [
+                { "const": "slots", "title": "Vertical vent slots" },
+                { "const": "none", "title": "Solid (no vents)" }
+              ]
+            },
+            "vent_width": {
+              "type": "number",
+              "title": "Vent slot width (mm)",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 12.0
+            },
+            "split_halves": {
+              "type": "boolean",
+              "title": "Split into 2 printable halves",
+              "default": false
+            }
+          }
+        }
+      },
+      {
+        "name": "keystone-panel",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "10\" / 19\" Keystone Patch Panel",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "rack_size": {
+              "type": "string",
+              "title": "Rack width",
+              "default": "10in",
+              "oneOf": [
+                { "const": "10in", "title": "10 inch (254 mm)" },
+                { "const": "19in", "title": "19 inch (482.6 mm)" }
+              ]
+            },
+            "units": {
+              "type": "integer",
+              "title": "Rack units (U)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 2
+            },
+            "ports": {
+              "type": "integer",
+              "title": "Number of Keystone ports",
+              "default": 6,
+              "minimum": 1,
+              "maximum": 32
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Faceplate thickness (mm)",
+              "default": 3.0,
+              "minimum": 1.8,
+              "maximum": 8.0
+            },
+            "rib_depth": {
+              "type": "number",
+              "title": "Rear stiffening rib depth (mm)",
+              "default": 10.0,
+              "minimum": 0.0,
+              "maximum": 25.0
+            }
+          }
+        }
+      },
+      {
+        "name": "shelf-tray",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "10\" / 19\" Rack Shelf Tray",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "rack_size": {
+              "type": "string",
+              "title": "Rack width",
+              "default": "10in",
+              "oneOf": [
+                { "const": "10in", "title": "10 inch (254 mm)" },
+                { "const": "19in", "title": "19 inch (482.6 mm)" }
+              ]
+            },
+            "units": {
+              "type": "integer",
+              "title": "Rack units (U)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "depth": {
+              "type": "number",
+              "title": "Tray depth (mm)",
+              "default": 130.0,
+              "minimum": 50.0,
+              "maximum": 300.0
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Wall / floor thickness (mm)",
+              "default": 3.0,
+              "minimum": 2.0,
+              "maximum": 8.0
+            },
+            "wall_height": {
+              "type": "number",
+              "title": "Side wall height (mm)",
+              "default": 22.0,
+              "minimum": 8.0,
+              "maximum": 132.0
+            },
+            "vent_floor": {
+              "type": "boolean",
+              "title": "Floor vent / zip-tie slots",
+              "default": true
+            },
+            "window_width": {
+              "type": "number",
+              "title": "Front device window width (mm, 0 = solid)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 438.0
+            },
+            "window_height": {
+              "type": "number",
+              "title": "Front device window height (mm)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 124.0
+            }
+          }
+        }
+      },
+      {
+        "name": "rack-ears",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Custom Device Rack Ears",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "rack_size": {
+              "type": "string",
+              "title": "Rack width",
+              "default": "10in",
+              "oneOf": [
+                { "const": "10in", "title": "10 inch (254 mm)" },
+                { "const": "19in", "title": "19 inch (482.6 mm)" }
+              ]
+            },
+            "units": {
+              "type": "integer",
+              "title": "Rack units (U)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "device_width": {
+              "type": "number",
+              "title": "Device width (mm)",
+              "default": 180.0,
+              "minimum": 60.0,
+              "maximum": 440.0
+            },
+            "ear_depth": {
+              "type": "number",
+              "title": "Side flange depth (mm)",
+              "default": 35.0,
+              "minimum": 15.0,
+              "maximum": 120.0
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Thickness (mm)",
+              "default": 3.5,
+              "minimum": 2.0,
+              "maximum": 8.0
+            },
+            "device_hole_diameter": {
+              "type": "number",
+              "title": "Device screw hole diameter (mm)",
+              "default": 4.3,
+              "minimum": 2.5,
+              "maximum": 8.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-rack-maker"
+  }
+}

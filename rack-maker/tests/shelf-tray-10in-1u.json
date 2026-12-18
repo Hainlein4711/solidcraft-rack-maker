@@ -1,0 +1,5 @@
+{
+  "entry": "shelf-tray",
+  "params": { "rack_size": "10in", "units": 1, "depth": 130.0, "vent_floor": true },
+  "expect": { "model": { "body_count": 1 } }
+}

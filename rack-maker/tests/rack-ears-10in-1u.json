@@ -1,0 +1,5 @@
+{
+  "entry": "rack-ears",
+  "params": { "rack_size": "10in", "units": 1, "device_width": 175.0 },
+  "expect": { "model": { "body_count": 2 } }
+}

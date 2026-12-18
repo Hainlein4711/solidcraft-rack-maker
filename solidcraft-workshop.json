@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "rack-maker",
+  "name": "Rack Maker",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.57.0",
+  "summary": "Parametric 10-inch and 19-inch EIA-310 homelab rack generator: blank & vented panels, split 19-inch halves, keystone patch panels, shelf trays, and rack ears.",
+  "description": "README.md",
+  "category": "organizers",
+  "tags": [
+    "homelab",
+    "rack",
+    "10-inch",
+    "19-inch",
+    "keystone",
+    "patch-panel",
+    "shelf",
+    "eia-310",
+    "3d-printing"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "rack-maker-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/blank-panel-10in.png",
+      "role": "image"
+    },
+    {
+      "path": "images/blank-panel-19in-split.png",
+      "role": "image"
+    },
+    {
+      "path": "images/keystone-10in-6port.png",
+      "role": "image"
+    },
+    {
+      "path": "images/keystone-10in-12port.png",
+      "role": "image"
+    },
+    {
+      "path": "images/shelf-tray-10in.png",
+      "role": "image"
+    },
+    {
+      "path": "images/rack-ears-10in.png",
+      "role": "image"
+    }
+  ]
+}
