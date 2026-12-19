@@ -53,6 +53,18 @@
     {
       "path": "images/rack-ears-10in.png",
       "role": "image"
+    },
+    {
+      "path": "images/fan-panel.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cable-comb.png",
+      "role": "image"
+    },
+    {
+      "path": "images/sbc-mount.png",
+      "role": "image"
     }
   ]
 }

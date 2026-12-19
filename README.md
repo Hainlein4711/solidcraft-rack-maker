@@ -26,6 +26,12 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `rack-maker.shelf-tray` | 10" or 19" (`1U`–`3U`) rack shelf tray with ventilated floor, side walls, and optional front device cutout window. |
 | `rack-maker.rack-ears` | Pair of left and right rack-mount adapter ears for custom-width switches, routers, or mini PCs. |
 
+### Preview (`v0.2.0`)
+
+| Cooling fan panel | Cable management comb | SBC mount panel |
+|---|---|---|
+| ![Fan panel](images/fan-panel.png) | ![Cable comb](images/cable-comb.png) | ![SBC mount](images/sbc-mount.png) |
+
 ## Feedback
 
 Found a bug or missing a rack module? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/rack-maker) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-rack-maker/issues).
