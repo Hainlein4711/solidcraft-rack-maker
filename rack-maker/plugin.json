@@ -1,9 +1,9 @@
 {
   "id": "rack-maker",
   "name": "Rack Maker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "min_host_version": "0.57.0",
-  "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels (with 19\" split option), keystone patch panels, shelf trays, and rack ears.",
+  "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels, fan panels, cable combs, SBC mounts, keystone patch panels, shelf trays, and rack ears.",
   "capabilities": ["commands@0.2"],
   "runtime": {
     "module": "rack-maker.wasm",
@@ -19,7 +19,7 @@
     "ribbon_groups": [
       {
         "label": "Rack Maker",
-        "entries": ["blank-panel", "keystone-panel", "shelf-tray", "rack-ears"]
+        "entries": ["blank-panel", "keystone-panel", "fan-panel", "cable-comb", "sbc-mount", "shelf-tray", "rack-ears"]
       }
     ],
     "entries": [
@@ -252,6 +252,104 @@
               "minimum": 2.5,
               "maximum": 8.0
             }
+          }
+        }
+      },
+      {
+        "name": "fan-panel",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "10\" / 19\" Rack Cooling Fan Panel",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "rack_size": {
+              "type": "string",
+              "title": "Rack width",
+              "default": "10in",
+              "oneOf": [
+                { "const": "10in", "title": "10 inch (254 mm)" },
+                { "const": "19in", "title": "19 inch (482.6 mm)" }
+              ]
+            },
+            "units": { "type": "integer", "title": "Rack units (U)", "default": 1, "minimum": 1, "maximum": 3 },
+            "fan_size": {
+              "type": "string",
+              "title": "Fan size",
+              "default": "40",
+              "oneOf": [
+                { "const": "40", "title": "40 mm (1U+)" },
+                { "const": "60", "title": "60 mm (2U+)" },
+                { "const": "80", "title": "80 mm (2U+)" },
+                { "const": "120", "title": "120 mm (3U)" }
+              ]
+            },
+            "fan_count": { "type": "integer", "title": "Fan count (0 = auto max)", "default": 0, "minimum": 0, "maximum": 10 },
+            "thickness": { "type": "number", "title": "Faceplate thickness (mm)", "default": 3.0, "minimum": 1.8, "maximum": 8.0 },
+            "rib_depth": { "type": "number", "title": "Rear stiffening rib depth (mm)", "default": 8.0, "minimum": 0.0, "maximum": 25.0 },
+            "finger_guard": { "type": "boolean", "title": "Cross-bar finger guard", "default": true },
+            "split_halves": { "type": "boolean", "title": "Split into 2 halves (for 19\" on 220 mm bed)", "default": false }
+          }
+        }
+      },
+      {
+        "name": "cable-comb",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "10\" / 19\" Rack Cable Management Comb",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "rack_size": {
+              "type": "string",
+              "title": "Rack width",
+              "default": "10in",
+              "oneOf": [
+                { "const": "10in", "title": "10 inch (254 mm)" },
+                { "const": "19in", "title": "19 inch (482.6 mm)" }
+              ]
+            },
+            "units": { "type": "integer", "title": "Rack units (U)", "default": 1, "minimum": 1, "maximum": 2 },
+            "slots": { "type": "integer", "title": "Cable pass-through slots", "default": 8, "minimum": 4, "maximum": 24 },
+            "slot_width": { "type": "number", "title": "Slot width (mm)", "default": 10.0, "minimum": 6.0, "maximum": 20.0 },
+            "finger_depth": { "type": "number", "title": "Comb finger depth (mm)", "default": 35.0, "minimum": 15.0, "maximum": 60.0 },
+            "thickness": { "type": "number", "title": "Faceplate thickness (mm)", "default": 3.0, "minimum": 2.0, "maximum": 8.0 },
+            "split_halves": { "type": "boolean", "title": "Split into 2 halves (for 19\" on 220 mm bed)", "default": false }
+          }
+        }
+      },
+      {
+        "name": "sbc-mount",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "10\" / 19\" Rack SBC / Pi Carrier",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "rack_size": {
+              "type": "string",
+              "title": "Rack width",
+              "default": "10in",
+              "oneOf": [
+                { "const": "10in", "title": "10 inch (254 mm)" },
+                { "const": "19in", "title": "19 inch (482.6 mm)" }
+              ]
+            },
+            "units": { "type": "integer", "title": "Rack units (U)", "default": 1, "minimum": 1, "maximum": 2 },
+            "board": {
+              "type": "string",
+              "title": "Board mounting pattern",
+              "default": "rpi-full",
+              "oneOf": [
+                { "const": "rpi-full", "title": "Raspberry Pi (58 × 49 mm)" },
+                { "const": "rpi-zero", "title": "Raspberry Pi Zero (58 × 23 mm)" },
+                { "const": "custom", "title": "Generic mini-SBC (60 × 50 mm)" }
+              ]
+            },
+            "bays": { "type": "integer", "title": "Number of SBC bays", "default": 2, "minimum": 1, "maximum": 4 },
+            "tray_depth": { "type": "number", "title": "Carrier tray depth (mm)", "default": 85.0, "minimum": 55.0, "maximum": 150.0 },
+            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 3.0, "minimum": 2.4, "maximum": 6.0 },
+            "standoff_height": { "type": "number", "title": "PCB standoff height (mm)", "default": 5.0, "minimum": 3.0, "maximum": 16.0 }
           }
         }
       }

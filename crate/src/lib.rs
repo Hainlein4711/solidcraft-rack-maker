@@ -1,9 +1,12 @@
 #![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
 
 mod blank_panel;
+mod cable_comb;
 mod common;
+mod fan_panel;
 mod keystone_panel;
 mod rack_ears;
+mod sbc_mount;
 mod shelf_tray;
 
 #[cfg(target_arch = "wasm32")]
@@ -16,9 +19,12 @@ mod component {
     use serde_json::{Value, json};
 
     use crate::blank_panel;
+    use crate::cable_comb;
     use crate::common::{self, PlanError, Step};
+    use crate::fan_panel;
     use crate::keystone_panel;
     use crate::rack_ears;
+    use crate::sbc_mount;
     use crate::shelf_tray;
 
     struct Plugin;
@@ -32,6 +38,9 @@ mod component {
                 "keystone-panel" => run_keystone(&params),
                 "shelf-tray" => run_tray(&params),
                 "rack-ears" => run_ears(&params),
+                "fan-panel" => run_fan(&params),
+                "cable-comb" => run_comb(&params),
+                "sbc-mount" => run_sbc(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             }
         }
@@ -97,6 +106,35 @@ mod component {
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
         let bodies = run_steps(&rack_ears::steps(&r, origin), &[rack_ears::LEFT_EAR, rack_ears::RIGHT_EAR])?;
         Ok(rack_ears::reply(&r, &bodies[0], &bodies[1]).to_string())
+    }
+
+    fn run_fan(params: &Value) -> Result<String, PluginError> {
+        let r = fan_panel::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bodies = if r.split_halves {
+            run_steps(&fan_panel::steps(&r, origin), &[fan_panel::LEFT, fan_panel::RIGHT])?
+        } else {
+            run_steps(&fan_panel::steps(&r, origin), &[fan_panel::BODY])?
+        };
+        Ok(fan_panel::reply(&r, &bodies).to_string())
+    }
+
+    fn run_comb(params: &Value) -> Result<String, PluginError> {
+        let r = cable_comb::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bodies = if r.split_halves {
+            run_steps(&cable_comb::steps(&r, origin), &[cable_comb::LEFT, cable_comb::RIGHT])?
+        } else {
+            run_steps(&cable_comb::steps(&r, origin), &[cable_comb::BODY])?
+        };
+        Ok(cable_comb::reply(&r, &bodies).to_string())
+    }
+
+    fn run_sbc(params: &Value) -> Result<String, PluginError> {
+        let r = sbc_mount::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bodies = run_steps(&sbc_mount::steps(&r, origin), &[sbc_mount::BODY])?;
+        Ok(sbc_mount::reply(&r, &bodies[0]).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {

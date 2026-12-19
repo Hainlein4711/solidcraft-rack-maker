@@ -1,0 +1,5 @@
+{
+  "entry": "fan-panel",
+  "params": { "rack_size": "10in", "units": 1, "fan_size": "40", "finger_guard": true },
+  "expect": { "model": { "body_count": 1 } }
+}

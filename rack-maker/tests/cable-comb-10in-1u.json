@@ -1,0 +1,5 @@
+{
+  "entry": "cable-comb",
+  "params": { "rack_size": "10in", "units": 1, "slots": 8 },
+  "expect": { "model": { "body_count": 1 } }
+}
