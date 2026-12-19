@@ -1,0 +1,5 @@
+{
+  "entry": "sbc-mount",
+  "params": { "rack_size": "19in", "units": 2, "board": "rpi-zero", "bays": 4 },
+  "expect": { "model": { "body_count": 1 } }
+}

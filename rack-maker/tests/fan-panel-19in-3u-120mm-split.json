@@ -1,0 +1,5 @@
+{
+  "entry": "fan-panel",
+  "params": { "rack_size": "19in", "units": 3, "fan_size": "120", "split_halves": true },
+  "expect": { "model": { "body_count": 2 } }
+}

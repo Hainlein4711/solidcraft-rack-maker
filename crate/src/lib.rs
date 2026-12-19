@@ -6,6 +6,7 @@ mod common;
 mod fan_panel;
 mod keystone_panel;
 mod rack_ears;
+mod rails;
 mod sbc_mount;
 mod shelf_tray;
 
@@ -24,6 +25,7 @@ mod component {
     use crate::fan_panel;
     use crate::keystone_panel;
     use crate::rack_ears;
+    use crate::rails;
     use crate::sbc_mount;
     use crate::shelf_tray;
 
@@ -41,6 +43,7 @@ mod component {
                 "fan-panel" => run_fan(&params),
                 "cable-comb" => run_comb(&params),
                 "sbc-mount" => run_sbc(&params),
+                "rails" => run_rails(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             }
         }
@@ -135,6 +138,13 @@ mod component {
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
         let bodies = run_steps(&sbc_mount::steps(&r, origin), &[sbc_mount::BODY])?;
         Ok(sbc_mount::reply(&r, &bodies[0]).to_string())
+    }
+
+    fn run_rails(params: &Value) -> Result<String, PluginError> {
+        let r = rails::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bodies = run_steps(&rails::steps(&r, origin), &[rails::BODY])?;
+        Ok(rails::reply(&r, &bodies[0]).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {

@@ -1,0 +1,5 @@
+{
+  "entry": "shelf-tray",
+  "params": { "rack_size": "10in", "units": 1, "window_width": 300.0 },
+  "expect": { "error": "invalid_input", "message": "between 0 and 210" }
+}

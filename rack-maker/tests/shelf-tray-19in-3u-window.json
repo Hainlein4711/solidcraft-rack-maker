@@ -1,0 +1,5 @@
+{
+  "entry": "shelf-tray",
+  "params": { "rack_size": "19in", "units": 3, "depth": 300.0, "window_width": 200.0, "window_height": 60.0 },
+  "expect": { "model": { "body_count": 1 } }
+}

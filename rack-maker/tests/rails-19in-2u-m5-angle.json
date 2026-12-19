@@ -1,0 +1,8 @@
+{
+  "entry": "rails",
+  "params": { "rack_size": "19in", "units": 2, "screw": "M5", "hole_style": "clearance", "profile": "angle", "thickness": 6.0 },
+  "expect": {
+    "reply": { "result": { "length_mm": 118.9, "hole_count": 6 } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 30152.5979 } }
+  }
+}

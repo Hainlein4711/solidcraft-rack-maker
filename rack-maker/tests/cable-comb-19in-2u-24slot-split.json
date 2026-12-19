@@ -1,0 +1,5 @@
+{
+  "entry": "cable-comb",
+  "params": { "rack_size": "19in", "units": 2, "slots": 24, "split_halves": true },
+  "expect": { "model": { "body_count": 2 } }
+}

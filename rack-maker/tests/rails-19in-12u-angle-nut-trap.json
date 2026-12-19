@@ -1,0 +1,8 @@
+{
+  "entry": "rails",
+  "params": { "rack_size": "19in", "units": 12, "profile": "angle" },
+  "expect": {
+    "reply": { "result": { "length_mm": 563.4, "hole_count": 36 } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 168003.7946 } }
+  }
+}

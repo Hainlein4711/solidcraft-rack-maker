@@ -1,0 +1,5 @@
+{
+  "entry": "rails",
+  "params": { "screw": "M6", "hole_style": "nut_trap", "thickness": 5.0 },
+  "expect": { "error": "invalid_input", "message": "at least 7.7 mm for M6 nut traps" }
+}

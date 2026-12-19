@@ -1,0 +1,5 @@
+{
+  "entry": "rails",
+  "params": { "profile": "angle", "flange_width": 16.0, "thickness": 10.0 },
+  "expect": { "error": "invalid_input", "message": "clear the L-angle leg" }
+}

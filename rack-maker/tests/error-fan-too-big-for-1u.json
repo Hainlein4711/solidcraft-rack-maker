@@ -1,0 +1,5 @@
+{
+  "entry": "fan-panel",
+  "params": { "rack_size": "10in", "units": 1, "fan_size": "80" },
+  "expect": { "error": "invalid_input", "message": "require at least 2U" }
+}

@@ -1,0 +1,5 @@
+{
+  "entry": "sbc-mount",
+  "params": { "rack_size": "10in", "units": 1, "board": "rpi-full", "bays": 4 },
+  "expect": { "error": "invalid_input", "message": "too many SBC bays" }
+}

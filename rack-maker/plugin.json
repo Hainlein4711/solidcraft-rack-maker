@@ -1,9 +1,9 @@
 {
   "id": "rack-maker",
   "name": "Rack Maker",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "min_host_version": "0.57.0",
-  "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels, fan panels, cable combs, SBC mounts, keystone patch panels, shelf trays, and rack ears.",
+  "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels, fan panels, cable combs, SBC mounts, keystone patch panels, shelf trays, rack ears, and rack rails.",
   "capabilities": ["commands@0.2"],
   "runtime": {
     "module": "rack-maker.wasm",
@@ -19,7 +19,7 @@
     "ribbon_groups": [
       {
         "label": "Rack Maker",
-        "entries": ["blank-panel", "keystone-panel", "fan-panel", "cable-comb", "sbc-mount", "shelf-tray", "rack-ears"]
+        "entries": ["blank-panel", "keystone-panel", "fan-panel", "cable-comb", "sbc-mount", "shelf-tray", "rack-ears", "rails"]
       }
     ],
     "entries": [
@@ -350,6 +350,62 @@
             "tray_depth": { "type": "number", "title": "Carrier tray depth (mm)", "default": 85.0, "minimum": 55.0, "maximum": 150.0 },
             "thickness": { "type": "number", "title": "Thickness (mm)", "default": 3.0, "minimum": 2.4, "maximum": 6.0 },
             "standoff_height": { "type": "number", "title": "PCB standoff height (mm)", "default": 5.0, "minimum": 3.0, "maximum": 16.0 }
+          }
+        }
+      },
+      {
+        "name": "rails",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "10\" / 19\" Rack Rail",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "rack_size": {
+              "type": "string",
+              "title": "Rack width",
+              "default": "10in",
+              "oneOf": [
+                { "const": "10in", "title": "10 inch (254 mm)" },
+                { "const": "19in", "title": "19 inch (482.6 mm)" }
+              ]
+            },
+            "units": { "type": "integer", "title": "Rail height (U)", "default": 4, "minimum": 1, "maximum": 12 },
+            "screw": {
+              "type": "string",
+              "title": "Rack screw",
+              "default": "M6",
+              "oneOf": [
+                { "const": "M6", "title": "M6" },
+                { "const": "M5", "title": "M5" },
+                { "const": "10-32", "title": "10-32 UNF" }
+              ]
+            },
+            "hole_style": {
+              "type": "string",
+              "title": "Rack holes",
+              "default": "nut_trap",
+              "oneOf": [
+                { "const": "nut_trap", "title": "Captive hex-nut slots" },
+                { "const": "clearance", "title": "Plain clearance holes" }
+              ]
+            },
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "default": "flat",
+              "oneOf": [
+                { "const": "flat", "title": "Flat strip" },
+                { "const": "angle", "title": "L-angle with rear leg" }
+              ]
+            },
+            "flange_width": { "type": "number", "title": "Front flange width (mm)", "default": 24.0, "minimum": 16.0, "maximum": 40.0 },
+            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 8.0, "minimum": 3.0, "maximum": 12.0 },
+            "leg_depth": { "type": "number", "title": "L-angle leg depth (mm)", "default": 20.0, "minimum": 10.0, "maximum": 60.0 },
+            "end_tabs": { "type": "boolean", "title": "Frame mounting tabs at top and bottom", "default": true },
+            "tab_length": { "type": "number", "title": "Mounting tab length (mm)", "default": 15.0, "minimum": 10.0, "maximum": 40.0 },
+            "frame_hole_diameter": { "type": "number", "title": "Frame screw hole diameter (mm)", "default": 4.5, "minimum": 3.0, "maximum": 8.5 },
+            "nut_clearance": { "type": "number", "title": "Nut slot clearance (mm)", "default": 0.3, "minimum": 0.0, "maximum": 0.8 }
           }
         }
       }

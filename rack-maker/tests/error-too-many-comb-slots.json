@@ -1,0 +1,5 @@
+{
+  "entry": "cable-comb",
+  "params": { "rack_size": "10in", "units": 1, "slots": 24, "slot_width": 10.0 },
+  "expect": { "error": "invalid_input", "message": "too many or too wide cable slots" }
+}

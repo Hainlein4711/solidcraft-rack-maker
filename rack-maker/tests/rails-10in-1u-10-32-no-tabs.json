@@ -1,0 +1,8 @@
+{
+  "entry": "rails",
+  "params": { "rack_size": "10in", "units": 1, "screw": "10-32", "hole_style": "nut_trap", "thickness": 6.0, "end_tabs": false },
+  "expect": {
+    "reply": { "result": { "length_mm": 44.45, "hole_count": 3 } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 4923.5611 } }
+  }
+}
