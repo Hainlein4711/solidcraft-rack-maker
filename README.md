@@ -58,6 +58,13 @@ The EIA-310 pattern is symmetric, so one rail design serves both sides: print it
 |---|---|---|
 | ![Fan panel](images/fan-panel.png) | ![Cable comb](images/cable-comb.png) | ![SBC mount](images/sbc-mount.png) |
 
+## Works well with
+
+- **[Reference Parts](https://workshop.solidcraft.io/plugin/hainlein/reference-parts)** — Verify clearance for Raspberry Pi boards, fans, displays, and power modules.
+- **[Enclosures](https://workshop.solidcraft.io/plugin/hainlein/enclosures)** — Design matching DIN-rail or desktop electronics enclosures for your rack gear.
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Split wide 19-inch parts with dowel pins and check bed fit before printing.
+- **[Brackets](https://workshop.solidcraft.io/plugin/hainlein/brackets)** — Add heavy-duty mounting brackets, DIN clips, and desk clamps to your setup.
+
 ## Feedback
 
 Found a bug or missing a rack module? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/rack-maker) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-rack-maker/issues). Every comment is read and answered.
