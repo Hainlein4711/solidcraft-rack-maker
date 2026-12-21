@@ -48,7 +48,12 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     })
 }
 
+#[cfg(test)]
 pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
+    steps_with_preview(r, origin_x, false)
+}
+
+pub fn steps_with_preview(r: &Request, origin_x: f64, preview: bool) -> Vec<Step> {
     let w = r.dims.total_w;
     let h = r.dims.total_h;
     let t = r.thickness;
@@ -139,7 +144,10 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
         let span = tray_w - 24.0;
         let slot_w = 6.0;
         let pitch = 14.0;
-        let count = ((span / pitch).floor() as usize).min(14);
+        let mut count = ((span / pitch).floor() as usize).min(14);
+        if preview {
+            count = count.min(3);
+        }
         if count >= 2 && r.depth >= 40.0 {
             let used = (count - 1) as f64 * pitch + slot_w;
             let sx0 = tray_x0 + (tray_w - used) / 2.0;

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>SBC Mount</title>
+  <path d="M10 22 L54 22 L54 46 L10 46 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M18 26 L46 26 L46 42 L18 42 Z" fill="#f1d2af" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="22" cy="30" r="1.8" fill="#34465b"/>
+  <circle cx="42" cy="30" r="1.8" fill="#34465b"/>
+  <circle cx="22" cy="38" r="1.8" fill="#34465b"/>
+  <circle cx="42" cy="38" r="1.8" fill="#34465b"/>
+</svg>

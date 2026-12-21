@@ -35,7 +35,7 @@ mod component {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            match entry.as_str() {
+            let result = match entry.as_str() {
                 "blank-panel" => run_blank(&params),
                 "keystone-panel" => run_keystone(&params),
                 "shelf-tray" => run_tray(&params),
@@ -45,8 +45,20 @@ mod component {
                 "sbc-mount" => run_sbc(&params),
                 "rails" => run_rails(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
+            };
+            if result.is_ok() {
+                let _ = commands::run("view.fit", "{}");
             }
+            result
         }
+    }
+
+    fn is_preview() -> bool {
+        commands::run("plugin.preview", "{}")
+            .ok()
+            .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+            .and_then(|v| v.get("preview")?.as_bool())
+            .unwrap_or(false)
     }
 
     fn run_steps(steps: &[Step], fallbacks: &[&str]) -> Result<Vec<String>, PluginError> {
@@ -82,10 +94,11 @@ mod component {
     fn run_blank(params: &Value) -> Result<String, PluginError> {
         let r = blank_panel::request(params).map_err(from_plan)?;
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let preview = is_preview();
         let bodies = if r.split_halves {
-            run_steps(&blank_panel::steps(&r, origin), &[blank_panel::LEFT, blank_panel::RIGHT])?
+            run_steps(&blank_panel::steps_with_preview(&r, origin, preview), &[blank_panel::LEFT, blank_panel::RIGHT])?
         } else {
-            run_steps(&blank_panel::steps(&r, origin), &[blank_panel::BODY])?
+            run_steps(&blank_panel::steps_with_preview(&r, origin, preview), &[blank_panel::BODY])?
         };
         Ok(blank_panel::reply(&r, &bodies).to_string())
     }
@@ -100,7 +113,8 @@ mod component {
     fn run_tray(params: &Value) -> Result<String, PluginError> {
         let r = shelf_tray::request(params).map_err(from_plan)?;
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
-        let bodies = run_steps(&shelf_tray::steps(&r, origin), &[shelf_tray::BODY])?;
+        let preview = is_preview();
+        let bodies = run_steps(&shelf_tray::steps_with_preview(&r, origin, preview), &[shelf_tray::BODY])?;
         Ok(shelf_tray::reply(&r, &bodies[0]).to_string())
     }
 

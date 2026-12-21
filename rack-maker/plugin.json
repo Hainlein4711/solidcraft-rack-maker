@@ -1,10 +1,12 @@
 {
   "id": "rack-maker",
   "name": "Rack Maker",
-  "version": "0.3.1",
-  "min_host_version": "0.57.0",
+  "version": "0.3.2",
+  "min_host_version": "0.68.0",
   "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels, fan panels, cable combs, SBC mounts, keystone patch panels, shelf trays, rack ears, and rack rails.",
-  "capabilities": ["commands@0.2"],
+  "capabilities": [
+    "commands@0.2"
+  ],
   "runtime": {
     "module": "rack-maker.wasm",
     "commands": [
@@ -14,12 +16,24 @@
       "sketch.create",
       "sketch.rectangle.two_point",
       "sketch.finish",
-      "solid.extrude"
+      "solid.extrude",
+      "view.fit",
+      "plugin.preview"
     ],
     "ribbon_groups": [
       {
         "label": "Rack Maker",
-        "entries": ["blank-panel", "keystone-panel", "fan-panel", "cable-comb", "sbc-mount", "shelf-tray", "rack-ears", "rails"]
+        "entries": [
+          "blank-panel",
+          "keystone-panel",
+          "fan-panel",
+          "cable-comb",
+          "sbc-mount",
+          "shelf-tray",
+          "rack-ears",
+          "rails"
+        ],
+        "icon": "icons/rack-maker.svg"
       }
     ],
     "entries": [
@@ -36,9 +50,16 @@
               "title": "Rack width",
               "default": "10in",
               "oneOf": [
-                { "const": "10in", "title": "10 inch (254 mm)" },
-                { "const": "19in", "title": "19 inch (482.6 mm)" }
-              ]
+                {
+                  "const": "10in",
+                  "title": "10 inch (254 mm)"
+                },
+                {
+                  "const": "19in",
+                  "title": "19 inch (482.6 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Rack size"
             },
             "units": {
               "type": "integer",
@@ -49,40 +70,58 @@
             },
             "thickness": {
               "type": "number",
-              "title": "Faceplate thickness (mm)",
+              "title": "Faceplate thickness",
               "default": 3.0,
               "minimum": 1.6,
-              "maximum": 8.0
+              "maximum": 8.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm"
             },
             "rib_depth": {
               "type": "number",
-              "title": "Rear stiffening rib depth (mm)",
+              "title": "Rear stiffening rib depth",
               "default": 8.0,
               "minimum": 0.0,
-              "maximum": 25.0
+              "maximum": 25.0,
+              "unit": "mm"
             },
             "vent_style": {
               "type": "string",
               "title": "Ventilation",
               "default": "slots",
               "oneOf": [
-                { "const": "slots", "title": "Vertical vent slots" },
-                { "const": "none", "title": "Solid (no vents)" }
-              ]
+                {
+                  "const": "slots",
+                  "title": "Vertical vent slots"
+                },
+                {
+                  "const": "none",
+                  "title": "Solid (no vents)"
+                }
+              ],
+              "x-solidcraft-section": "Ventilation & print"
             },
             "vent_width": {
               "type": "number",
-              "title": "Vent slot width (mm)",
+              "title": "Vent slot width",
               "default": 4.0,
               "minimum": 2.0,
-              "maximum": 12.0
+              "maximum": 12.0,
+              "x-solidcraft-visible-when": {
+                "field": "vent_style",
+                "eq": "slots"
+              },
+              "unit": "mm"
             },
             "split_halves": {
               "type": "boolean",
               "title": "Split into 2 printable halves",
               "default": false
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Blank Panel",
+          "x-solidcraft-icon": "icons/blank-panel.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -98,9 +137,16 @@
               "title": "Rack width",
               "default": "10in",
               "oneOf": [
-                { "const": "10in", "title": "10 inch (254 mm)" },
-                { "const": "19in", "title": "19 inch (482.6 mm)" }
-              ]
+                {
+                  "const": "10in",
+                  "title": "10 inch (254 mm)"
+                },
+                {
+                  "const": "19in",
+                  "title": "19 inch (482.6 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Rack size"
             },
             "units": {
               "type": "integer",
@@ -118,19 +164,25 @@
             },
             "thickness": {
               "type": "number",
-              "title": "Faceplate thickness (mm)",
+              "title": "Faceplate thickness",
               "default": 3.0,
               "minimum": 1.8,
-              "maximum": 8.0
+              "maximum": 8.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm"
             },
             "rib_depth": {
               "type": "number",
-              "title": "Rear stiffening rib depth (mm)",
+              "title": "Rear stiffening rib depth",
               "default": 10.0,
               "minimum": 0.0,
-              "maximum": 25.0
+              "maximum": 25.0,
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Keystone Panel",
+          "x-solidcraft-icon": "icons/keystone-panel.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -146,9 +198,16 @@
               "title": "Rack width",
               "default": "10in",
               "oneOf": [
-                { "const": "10in", "title": "10 inch (254 mm)" },
-                { "const": "19in", "title": "19 inch (482.6 mm)" }
-              ]
+                {
+                  "const": "10in",
+                  "title": "10 inch (254 mm)"
+                },
+                {
+                  "const": "19in",
+                  "title": "19 inch (482.6 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Rack size"
             },
             "units": {
               "type": "integer",
@@ -159,45 +218,55 @@
             },
             "depth": {
               "type": "number",
-              "title": "Tray depth (mm)",
+              "title": "Tray depth",
               "default": 130.0,
               "minimum": 50.0,
-              "maximum": 300.0
+              "maximum": 300.0,
+              "x-solidcraft-section": "Tray dimensions",
+              "unit": "mm"
             },
             "thickness": {
               "type": "number",
-              "title": "Wall / floor thickness (mm)",
+              "title": "Wall / floor thickness",
               "default": 3.0,
               "minimum": 2.0,
-              "maximum": 8.0
+              "maximum": 8.0,
+              "unit": "mm"
             },
             "wall_height": {
               "type": "number",
-              "title": "Side wall height (mm)",
+              "title": "Side wall height",
               "default": 22.0,
               "minimum": 8.0,
-              "maximum": 132.0
+              "maximum": 132.0,
+              "unit": "mm"
             },
             "vent_floor": {
               "type": "boolean",
               "title": "Floor vent / zip-tie slots",
-              "default": true
+              "default": true,
+              "x-solidcraft-section": "Ventilation & front window"
             },
             "window_width": {
               "type": "number",
-              "title": "Front device window width (mm, 0 = solid)",
+              "title": "Front device window width (0 = solid)",
               "default": 0.0,
               "minimum": 0.0,
-              "maximum": 438.0
+              "maximum": 438.0,
+              "unit": "mm"
             },
             "window_height": {
               "type": "number",
-              "title": "Front device window height (mm)",
+              "title": "Front device window height",
               "default": 0.0,
               "minimum": 0.0,
-              "maximum": 124.0
+              "maximum": 124.0,
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Shelf Tray",
+          "x-solidcraft-icon": "icons/shelf-tray.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -213,9 +282,16 @@
               "title": "Rack width",
               "default": "10in",
               "oneOf": [
-                { "const": "10in", "title": "10 inch (254 mm)" },
-                { "const": "19in", "title": "19 inch (482.6 mm)" }
-              ]
+                {
+                  "const": "10in",
+                  "title": "10 inch (254 mm)"
+                },
+                {
+                  "const": "19in",
+                  "title": "19 inch (482.6 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Rack size"
             },
             "units": {
               "type": "integer",
@@ -226,33 +302,41 @@
             },
             "device_width": {
               "type": "number",
-              "title": "Device width (mm)",
+              "title": "Device width",
               "default": 180.0,
               "minimum": 60.0,
-              "maximum": 440.0
+              "maximum": 440.0,
+              "x-solidcraft-section": "Device & flange",
+              "unit": "mm"
             },
             "ear_depth": {
               "type": "number",
-              "title": "Side flange depth (mm)",
+              "title": "Side flange depth",
               "default": 35.0,
               "minimum": 15.0,
-              "maximum": 120.0
+              "maximum": 120.0,
+              "unit": "mm"
             },
             "thickness": {
               "type": "number",
-              "title": "Thickness (mm)",
+              "title": "Thickness",
               "default": 3.5,
               "minimum": 2.0,
-              "maximum": 8.0
+              "maximum": 8.0,
+              "unit": "mm"
             },
             "device_hole_diameter": {
               "type": "number",
-              "title": "Device screw hole diameter (mm)",
+              "title": "Device screw hole diameter",
               "default": 4.3,
               "minimum": 2.5,
-              "maximum": 8.0
+              "maximum": 8.0,
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Rack Ears",
+          "x-solidcraft-icon": "icons/rack-ears.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -268,28 +352,86 @@
               "title": "Rack width",
               "default": "10in",
               "oneOf": [
-                { "const": "10in", "title": "10 inch (254 mm)" },
-                { "const": "19in", "title": "19 inch (482.6 mm)" }
-              ]
+                {
+                  "const": "10in",
+                  "title": "10 inch (254 mm)"
+                },
+                {
+                  "const": "19in",
+                  "title": "19 inch (482.6 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Rack size"
             },
-            "units": { "type": "integer", "title": "Rack units (U)", "default": 1, "minimum": 1, "maximum": 3 },
+            "units": {
+              "type": "integer",
+              "title": "Rack units (U)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
             "fan_size": {
               "type": "string",
               "title": "Fan size",
               "default": "40",
               "oneOf": [
-                { "const": "40", "title": "40 mm (1U+)" },
-                { "const": "60", "title": "60 mm (2U+)" },
-                { "const": "80", "title": "80 mm (2U+)" },
-                { "const": "120", "title": "120 mm (3U)" }
-              ]
+                {
+                  "const": "40",
+                  "title": "40 mm (1U+)"
+                },
+                {
+                  "const": "60",
+                  "title": "60 mm (2U+)"
+                },
+                {
+                  "const": "80",
+                  "title": "80 mm (2U+)"
+                },
+                {
+                  "const": "120",
+                  "title": "120 mm (3U)"
+                }
+              ],
+              "x-solidcraft-section": "Fans"
             },
-            "fan_count": { "type": "integer", "title": "Fan count (0 = auto max)", "default": 0, "minimum": 0, "maximum": 10 },
-            "thickness": { "type": "number", "title": "Faceplate thickness (mm)", "default": 3.0, "minimum": 1.8, "maximum": 8.0 },
-            "rib_depth": { "type": "number", "title": "Rear stiffening rib depth (mm)", "default": 8.0, "minimum": 0.0, "maximum": 25.0 },
-            "finger_guard": { "type": "boolean", "title": "Cross-bar finger guard", "default": true },
-            "split_halves": { "type": "boolean", "title": "Split into 2 halves (for 19\" on 220 mm bed)", "default": false }
-          }
+            "fan_count": {
+              "type": "integer",
+              "title": "Fan count (0 = auto max)",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 10
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Faceplate thickness",
+              "default": 3.0,
+              "minimum": 1.8,
+              "maximum": 8.0,
+              "x-solidcraft-section": "Panel & print",
+              "unit": "mm"
+            },
+            "rib_depth": {
+              "type": "number",
+              "title": "Rear stiffening rib depth",
+              "default": 8.0,
+              "minimum": 0.0,
+              "maximum": 25.0,
+              "unit": "mm"
+            },
+            "finger_guard": {
+              "type": "boolean",
+              "title": "Cross-bar finger guard",
+              "default": true
+            },
+            "split_halves": {
+              "type": "boolean",
+              "title": "Split into 2 halves (for 19\" on 220 mm bed)",
+              "default": false
+            }
+          },
+          "x-solidcraft-submit-label": "Create Fan Panel",
+          "x-solidcraft-icon": "icons/fan-panel.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -305,17 +447,65 @@
               "title": "Rack width",
               "default": "10in",
               "oneOf": [
-                { "const": "10in", "title": "10 inch (254 mm)" },
-                { "const": "19in", "title": "19 inch (482.6 mm)" }
-              ]
+                {
+                  "const": "10in",
+                  "title": "10 inch (254 mm)"
+                },
+                {
+                  "const": "19in",
+                  "title": "19 inch (482.6 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Rack size"
             },
-            "units": { "type": "integer", "title": "Rack units (U)", "default": 1, "minimum": 1, "maximum": 2 },
-            "slots": { "type": "integer", "title": "Cable pass-through slots", "default": 8, "minimum": 4, "maximum": 24 },
-            "slot_width": { "type": "number", "title": "Slot width (mm)", "default": 10.0, "minimum": 6.0, "maximum": 20.0 },
-            "finger_depth": { "type": "number", "title": "Comb finger depth (mm)", "default": 35.0, "minimum": 15.0, "maximum": 60.0 },
-            "thickness": { "type": "number", "title": "Faceplate thickness (mm)", "default": 3.0, "minimum": 2.0, "maximum": 8.0 },
-            "split_halves": { "type": "boolean", "title": "Split into 2 halves (for 19\" on 220 mm bed)", "default": false }
-          }
+            "units": {
+              "type": "integer",
+              "title": "Rack units (U)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 2
+            },
+            "slots": {
+              "type": "integer",
+              "title": "Cable pass-through slots",
+              "default": 8,
+              "minimum": 4,
+              "maximum": 24,
+              "x-solidcraft-section": "Comb geometry"
+            },
+            "slot_width": {
+              "type": "number",
+              "title": "Slot width",
+              "default": 10.0,
+              "minimum": 6.0,
+              "maximum": 20.0,
+              "unit": "mm"
+            },
+            "finger_depth": {
+              "type": "number",
+              "title": "Comb finger depth",
+              "default": 35.0,
+              "minimum": 15.0,
+              "maximum": 60.0,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Faceplate thickness",
+              "default": 3.0,
+              "minimum": 2.0,
+              "maximum": 8.0,
+              "unit": "mm"
+            },
+            "split_halves": {
+              "type": "boolean",
+              "title": "Split into 2 halves (for 19\" on 220 mm bed)",
+              "default": false
+            }
+          },
+          "x-solidcraft-submit-label": "Create Cable Comb",
+          "x-solidcraft-icon": "icons/cable-comb.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -331,26 +521,79 @@
               "title": "Rack width",
               "default": "10in",
               "oneOf": [
-                { "const": "10in", "title": "10 inch (254 mm)" },
-                { "const": "19in", "title": "19 inch (482.6 mm)" }
-              ]
+                {
+                  "const": "10in",
+                  "title": "10 inch (254 mm)"
+                },
+                {
+                  "const": "19in",
+                  "title": "19 inch (482.6 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Rack size"
             },
-            "units": { "type": "integer", "title": "Rack units (U)", "default": 1, "minimum": 1, "maximum": 2 },
+            "units": {
+              "type": "integer",
+              "title": "Rack units (U)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 2
+            },
             "board": {
               "type": "string",
               "title": "Board mounting pattern",
               "default": "rpi-full",
               "oneOf": [
-                { "const": "rpi-full", "title": "Raspberry Pi (58 × 49 mm)" },
-                { "const": "rpi-zero", "title": "Raspberry Pi Zero (58 × 23 mm)" },
-                { "const": "custom", "title": "Generic mini-SBC (60 × 50 mm)" }
-              ]
+                {
+                  "const": "rpi-full",
+                  "title": "Raspberry Pi (58 × 49 mm)"
+                },
+                {
+                  "const": "rpi-zero",
+                  "title": "Raspberry Pi Zero (58 × 23 mm)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Generic mini-SBC (60 × 50 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Board bays & dimensions"
             },
-            "bays": { "type": "integer", "title": "Number of SBC bays", "default": 2, "minimum": 1, "maximum": 4 },
-            "tray_depth": { "type": "number", "title": "Carrier tray depth (mm)", "default": 85.0, "minimum": 55.0, "maximum": 150.0 },
-            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 3.0, "minimum": 2.4, "maximum": 6.0 },
-            "standoff_height": { "type": "number", "title": "PCB standoff height (mm)", "default": 5.0, "minimum": 3.0, "maximum": 16.0 }
-          }
+            "bays": {
+              "type": "integer",
+              "title": "Number of SBC bays",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 4
+            },
+            "tray_depth": {
+              "type": "number",
+              "title": "Carrier tray depth",
+              "default": 85.0,
+              "minimum": 55.0,
+              "maximum": 150.0,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Thickness",
+              "default": 3.0,
+              "minimum": 2.4,
+              "maximum": 6.0,
+              "unit": "mm"
+            },
+            "standoff_height": {
+              "type": "number",
+              "title": "PCB standoff height",
+              "default": 5.0,
+              "minimum": 3.0,
+              "maximum": 16.0,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create SBC Mount",
+          "x-solidcraft-icon": "icons/sbc-mount.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -366,28 +609,57 @@
               "title": "Rack width",
               "default": "10in",
               "oneOf": [
-                { "const": "10in", "title": "10 inch (254 mm)" },
-                { "const": "19in", "title": "19 inch (482.6 mm)" }
-              ]
+                {
+                  "const": "10in",
+                  "title": "10 inch (254 mm)"
+                },
+                {
+                  "const": "19in",
+                  "title": "19 inch (482.6 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Rack size"
             },
-            "units": { "type": "integer", "title": "Rail height (U)", "default": 4, "minimum": 1, "maximum": 12 },
+            "units": {
+              "type": "integer",
+              "title": "Rail height (U)",
+              "default": 4,
+              "minimum": 1,
+              "maximum": 12
+            },
             "screw": {
               "type": "string",
               "title": "Rack screw",
               "default": "M6",
               "oneOf": [
-                { "const": "M6", "title": "M6" },
-                { "const": "M5", "title": "M5" },
-                { "const": "10-32", "title": "10-32 UNF" }
-              ]
+                {
+                  "const": "M6",
+                  "title": "M6"
+                },
+                {
+                  "const": "M5",
+                  "title": "M5"
+                },
+                {
+                  "const": "10-32",
+                  "title": "10-32 UNF"
+                }
+              ],
+              "x-solidcraft-section": "Hardware & profile"
             },
             "hole_style": {
               "type": "string",
               "title": "Rack holes",
               "default": "nut_trap",
               "oneOf": [
-                { "const": "nut_trap", "title": "Captive hex-nut slots" },
-                { "const": "clearance", "title": "Plain clearance holes" }
+                {
+                  "const": "nut_trap",
+                  "title": "Captive hex-nut slots"
+                },
+                {
+                  "const": "clearance",
+                  "title": "Plain clearance holes"
+                }
               ]
             },
             "profile": {
@@ -395,18 +667,90 @@
               "title": "Profile",
               "default": "flat",
               "oneOf": [
-                { "const": "flat", "title": "Flat strip" },
-                { "const": "angle", "title": "L-angle with rear leg" }
+                {
+                  "const": "flat",
+                  "title": "Flat strip"
+                },
+                {
+                  "const": "angle",
+                  "title": "L-angle with rear leg"
+                }
               ]
             },
-            "flange_width": { "type": "number", "title": "Front flange width (mm)", "default": 24.0, "minimum": 16.0, "maximum": 40.0 },
-            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 8.0, "minimum": 3.0, "maximum": 12.0 },
-            "leg_depth": { "type": "number", "title": "L-angle leg depth (mm)", "default": 20.0, "minimum": 10.0, "maximum": 60.0 },
-            "end_tabs": { "type": "boolean", "title": "Frame mounting tabs at top and bottom", "default": true },
-            "tab_length": { "type": "number", "title": "Mounting tab length (mm)", "default": 15.0, "minimum": 10.0, "maximum": 40.0 },
-            "frame_hole_diameter": { "type": "number", "title": "Frame screw hole diameter (mm)", "default": 4.5, "minimum": 3.0, "maximum": 8.5 },
-            "nut_clearance": { "type": "number", "title": "Nut slot clearance (mm)", "default": 0.3, "minimum": 0.0, "maximum": 0.8 }
-          }
+            "flange_width": {
+              "type": "number",
+              "title": "Front flange width",
+              "default": 24.0,
+              "minimum": 16.0,
+              "maximum": 40.0,
+              "x-solidcraft-section": "Dimensions & tabs",
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Thickness",
+              "default": 8.0,
+              "minimum": 3.0,
+              "maximum": 12.0,
+              "unit": "mm"
+            },
+            "leg_depth": {
+              "type": "number",
+              "title": "L-angle leg depth",
+              "default": 20.0,
+              "minimum": 10.0,
+              "maximum": 60.0,
+              "x-solidcraft-visible-when": {
+                "field": "profile",
+                "eq": "angle"
+              },
+              "unit": "mm"
+            },
+            "end_tabs": {
+              "type": "boolean",
+              "title": "Frame mounting tabs at top and bottom",
+              "default": true
+            },
+            "tab_length": {
+              "type": "number",
+              "title": "Mounting tab length",
+              "default": 15.0,
+              "minimum": 10.0,
+              "maximum": 40.0,
+              "x-solidcraft-visible-when": {
+                "field": "end_tabs",
+                "eq": true
+              },
+              "unit": "mm"
+            },
+            "frame_hole_diameter": {
+              "type": "number",
+              "title": "Frame screw hole diameter",
+              "default": 4.5,
+              "minimum": 3.0,
+              "maximum": 8.5,
+              "x-solidcraft-visible-when": {
+                "field": "end_tabs",
+                "eq": true
+              },
+              "unit": "mm"
+            },
+            "nut_clearance": {
+              "type": "number",
+              "title": "Nut slot clearance",
+              "default": 0.3,
+              "minimum": 0.0,
+              "maximum": 0.8,
+              "x-solidcraft-visible-when": {
+                "field": "hole_style",
+                "eq": "nut_trap"
+              },
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Rack Rail",
+          "x-solidcraft-icon": "icons/rails.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       }
     ]

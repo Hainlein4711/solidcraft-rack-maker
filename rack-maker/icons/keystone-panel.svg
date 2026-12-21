@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Keystone Panel</title>
+  <path d="M8 20 L56 20 L56 44 L8 44 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M18 27 L25 27 L25 37 L18 37 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28.5 27 L35.5 27 L35.5 37 L28.5 37 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M39 27 L46 27 L46 37 L39 37 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

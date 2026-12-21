@@ -49,6 +49,7 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     })
 }
 
+#[allow(clippy::too_many_arguments)]
 fn build_half(
     part: usize,
     name: &str,
@@ -57,6 +58,7 @@ fn build_half(
     is_left: bool,
     single: bool,
     r: &Request,
+    preview: bool,
 ) -> Vec<Step> {
     let h = r.dims.total_h;
     let t = r.thickness;
@@ -156,7 +158,10 @@ fn build_half(
         };
         let span = vx1 - vx0;
         let pitch = r.vent_width * 2.0;
-        let count = ((span / pitch).floor() as usize).min(20);
+        let mut count = ((span / pitch).floor() as usize).min(20);
+        if preview {
+            count = count.min(4);
+        }
         if count >= 2 {
             let used = (count - 1) as f64 * pitch + r.vent_width;
             let start_x = vx0 + (span - used) / 2.0;
@@ -176,10 +181,15 @@ fn build_half(
     out
 }
 
+#[cfg(test)]
 pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
+    steps_with_preview(r, origin_x, false)
+}
+
+pub fn steps_with_preview(r: &Request, origin_x: f64, preview: bool) -> Vec<Step> {
     if r.split_halves {
         let half_w = round(r.dims.total_w / 2.0);
-        let mut out = build_half(0, LEFT, origin_x, half_w, true, false, r);
+        let mut out = build_half(0, LEFT, origin_x, half_w, true, false, r, preview);
         out.extend(build_half(
             1,
             RIGHT,
@@ -188,10 +198,11 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
             false,
             false,
             r,
+            preview,
         ));
         out
     } else {
-        build_half(0, BODY, origin_x, r.dims.total_w, true, true, r)
+        build_half(0, BODY, origin_x, r.dims.total_w, true, true, r, preview)
     }
 }
 

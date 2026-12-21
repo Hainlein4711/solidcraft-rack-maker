@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Rack Rails</title>
+  <path d="M22 10 L42 10 L42 54 L22 54 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 16 L36 16 L36 22 L28 22 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 29 L36 29 L36 35 L28 35 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 42 L36 42 L36 48 L28 48 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
