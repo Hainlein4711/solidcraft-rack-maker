@@ -3,10 +3,10 @@
   "id": "rack-maker",
   "name": "Rack Maker",
   "kind": "plugin",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.57.0",
-  "summary": "Parametric 10\" and 19\" EIA-310 homelab rack generator: blank/fan/keystone panels, cable combs, SBC carriers, shelf trays, rack ears & rails.",
+  "summary": "Build a 10\" or 19\" homelab rack on your printer: blank, fan and keystone panels, shelves, Pi and mini-PC carriers, cable combs, ears and rails.",
   "description": "README.md",
   "category": "organizers",
   "tags": [
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "rack-maker-0.3.0.zip",
+      "asset": "rack-maker-0.3.1.zip",
       "role": "package"
     },
     {

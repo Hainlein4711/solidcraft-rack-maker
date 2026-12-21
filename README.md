@@ -4,6 +4,8 @@
 
 Parametric **10"** (`254 mm`) and **19"** (`482.6 mm`) EIA-310 homelab rack generator for [SolidCraft](https://solidcraft.io/): blank & vented front panels (with 2-piece split mode for 220 mm print beds), cooling fan panels, Keystone patch panels, cable management combs, SBC carriers, equipment shelf trays, custom-width device rack ears, and the vertical rack rails themselves.
 
+**Requires SolidCraft 0.57.0 or newer.** If the install fails, update SolidCraft first.
+
 ## Install
 
 1. **SolidCraft Workshop:** Open Rack Maker on [SolidCraft Workshop](https://workshop.solidcraft.io) and click **Open in SolidCraft**.
@@ -58,7 +60,7 @@ The EIA-310 pattern is symmetric, so one rail design serves both sides: print it
 
 ## Feedback
 
-Found a bug or missing a rack module? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/rack-maker) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-rack-maker/issues).
+Found a bug or missing a rack module? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/rack-maker) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-rack-maker/issues). Every comment is read and answered.
 
 ## Build & Test
 

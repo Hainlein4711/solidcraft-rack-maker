@@ -1,7 +1,7 @@
 {
   "id": "rack-maker",
   "name": "Rack Maker",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "min_host_version": "0.57.0",
   "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels, fan panels, cable combs, SBC mounts, keystone patch panels, shelf trays, rack ears, and rack rails.",
   "capabilities": ["commands@0.2"],
