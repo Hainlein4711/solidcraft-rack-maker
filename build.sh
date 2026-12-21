@@ -8,5 +8,5 @@ wasm-tools component new crate/target/wasm32-unknown-unknown/release/rack_maker.
 "$CLI" plugin check rack-maker
 "$CLI" plugin test rack-maker --require-cases
 rm -f rack-maker.zip
-(cd rack-maker && zip -rq ../rack-maker.zip plugin.json rack-maker.wasm icons)
+(cd rack-maker && zip -rq ../rack-maker.zip plugin.json rack-maker.wasm icons choices)
 echo "done: rack-maker.zip"

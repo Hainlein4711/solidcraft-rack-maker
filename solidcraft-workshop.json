@@ -3,7 +3,7 @@
   "id": "rack-maker",
   "name": "Rack Maker",
   "kind": "plugin",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Build a 10\" or 19\" homelab rack on your printer: blank, fan and keystone panels, shelves, Pi and mini-PC carriers, cable combs, ears and rails.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "rack-maker-0.3.2.zip",
+      "asset": "rack-maker-0.3.3.zip",
       "role": "package"
     },
     {

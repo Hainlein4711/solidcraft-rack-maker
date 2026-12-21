@@ -28,6 +28,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `rack-maker.shelf-tray` | 10" or 19" (`1U`–`3U`) rack shelf tray with ventilated floor, side walls, and optional front device cutout window. |
 | `rack-maker.rack-ears` | Pair of left and right rack-mount adapter ears for custom-width switches, routers, or mini PCs. |
 | `rack-maker.rails` | 10" or 19" (`1U`–`12U`) vertical rack rail with the EIA-310 hole pattern (three holes per U) for `M6`, `M5`, or `10-32` screws, with captive side-insertion hex-nut slots or plain clearance holes, an optional L-angle rear leg, and frame mounting tabs at both ends. |
+| `rack-maker.save-defaults` | **Save Defaults** | Stores your preferred rack width (`10in` / `19in`) and panel thickness in SolidCraft user storage. |
 
 ### Rack rail options
 
