@@ -47,6 +47,10 @@ The plugin requests no folder access, no command groups, and no network permissi
 
 The EIA-310 pattern is symmetric, so one rail design serves both sides: print it twice and turn one upside down.
 
+## In SolidCraft
+
+![Rack Maker in SolidCraft](images/in-app.png)
+
 ### Preview (`v0.3.0`)
 
 | Rack rail with captive M6 nut slots |
