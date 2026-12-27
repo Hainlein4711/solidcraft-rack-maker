@@ -4,6 +4,7 @@ mod blank_panel;
 mod cable_comb;
 mod common;
 mod fan_panel;
+mod host;
 mod keystone_panel;
 mod rack_ears;
 mod rails;
@@ -14,7 +15,7 @@ mod shelf_tray;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::{commands, storage, user_storage};
+    use craft::plugin::{storage, user_storage};
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
@@ -23,6 +24,7 @@ mod component {
     use crate::cable_comb;
     use crate::common::{self, PlanError, Step};
     use crate::fan_panel;
+    use crate::host::commands;
     use crate::keystone_panel;
     use crate::rack_ears;
     use crate::rails;
@@ -33,39 +35,44 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            let result = match entry.as_str() {
-                "blank-panel" => run_blank(&params),
-                "keystone-panel" => run_keystone(&params),
-                "shelf-tray" => run_tray(&params),
-                "rack-ears" => run_ears(&params),
-                "fan-panel" => run_fan(&params),
-                "cable-comb" => run_comb(&params),
-                "sbc-mount" => run_sbc(&params),
-                "rails" => run_rails(&params),
-                "save-defaults" => run_save_defaults(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if let Ok(ref reply_str) = result
-                && entry != "save-defaults"
-            {
-                let _ = commands::run("view.fit", "{}");
-                let _ = storage::put_blob("last_run.json", params.to_string().as_bytes(), false, false);
-                if let Ok(mut v) = serde_json::from_str::<Value>(reply_str)
-                    && let Some(obj) = v.as_object_mut()
-                {
-                    obj.entry("print_orientation").or_insert_with(|| {
-                        json!("Print panels face-down on the build plate for a clean front surface and support-free slots.")
-                    });
-                    obj.entry("next_step").or_insert_with(|| {
-                        json!("Add Reference Parts to check board clearance or export with Project Bundle Exporter.")
-                    });
-                    return Ok(v.to_string());
-                }
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        let result = match entry {
+            "blank-panel" => run_blank(&params),
+            "keystone-panel" => run_keystone(&params),
+            "shelf-tray" => run_tray(&params),
+            "rack-ears" => run_ears(&params),
+            "fan-panel" => run_fan(&params),
+            "cable-comb" => run_comb(&params),
+            "sbc-mount" => run_sbc(&params),
+            "rails" => run_rails(&params),
+            "save-defaults" => run_save_defaults(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if let Ok(ref reply_str) = result
+            && entry != "save-defaults"
+        {
+            let _ = commands::run("view.fit", "{}");
+            let _ = storage::put_blob("last_run.json", params.to_string().as_bytes(), false, false);
+            if let Ok(mut v) = serde_json::from_str::<Value>(reply_str)
+                && let Some(obj) = v.as_object_mut()
+            {
+                obj.entry("print_orientation").or_insert_with(|| {
+                    json!("Print panels face-down on the build plate for a clean front surface and support-free slots.")
+                });
+                obj.entry("next_step").or_insert_with(|| {
+                    json!("Add Reference Parts to check board clearance or export with Project Bundle Exporter.")
+                });
+                return Ok(v.to_string());
+            }
+        }
+        result
     }
 
     fn run_save_defaults(params: &Value) -> Result<String, PluginError> {
