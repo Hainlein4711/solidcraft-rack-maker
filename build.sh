@@ -7,6 +7,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/rack_maker.wasm -o rack-maker/rack-maker.wasm
 "$CLI" plugin check rack-maker
 "$CLI" plugin test rack-maker --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs rack-maker
 rm -f rack-maker.zip
 (cd rack-maker && zip -rq ../rack-maker.zip plugin.json rack-maker.wasm icons choices)
 echo "done: rack-maker.zip"
