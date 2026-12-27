@@ -1,7 +1,7 @@
 {
   "id": "rack-maker",
   "name": "Rack Maker",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "min_host_version": "0.68.0",
   "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels, fan panels, cable combs, SBC mounts, keystone patch panels, shelf trays, rack ears, and rack rails.",
   "capabilities": [
@@ -56,6 +56,7 @@
             "rack_size": {
               "type": "string",
               "title": "Rack width",
+              "description": "Width of your rack: 10 inch for small home racks, 19 inch for standard ones.",
               "default": "10in",
               "oneOf": [
                 {
@@ -75,6 +76,7 @@
             "units": {
               "type": "integer",
               "title": "Rack units (U)",
+              "description": "Height of the panel. One unit (U) is 44.45 mm.",
               "default": 1,
               "minimum": 1,
               "maximum": 3,
@@ -83,6 +85,7 @@
             "thickness": {
               "type": "number",
               "title": "Faceplate thickness",
+              "description": "Thickness of the front plate. Thicker plates bend less.",
               "default": 3.0,
               "minimum": 1.6,
               "maximum": 8.0,
@@ -93,6 +96,7 @@
             "rib_depth": {
               "type": "number",
               "title": "Rear stiffening rib depth",
+              "description": "Two ribs along the top and bottom edge that stop the panel from bending. Less than 1.5 mm leaves them out.",
               "default": 8.0,
               "minimum": 0.0,
               "maximum": 25.0,
@@ -101,6 +105,7 @@
             "vent_style": {
               "type": "string",
               "title": "Ventilation",
+              "description": "Upright slots for air, or a closed panel.",
               "default": "slots",
               "oneOf": [
                 {
@@ -120,6 +125,7 @@
             "vent_width": {
               "type": "number",
               "title": "Vent slot width",
+              "description": "Width of each slot. The bars between them are as wide.",
               "default": 4.0,
               "minimum": 2.0,
               "maximum": 12.0,
@@ -132,6 +138,7 @@
             "split_halves": {
               "type": "boolean",
               "title": "Split into 2 printable halves",
+              "description": "Makes a left and a right half with flanges to screw together, for printers with a small bed.",
               "default": false
             }
           },
@@ -151,6 +158,7 @@
             "rack_size": {
               "type": "string",
               "title": "Rack width",
+              "description": "Width of your rack: 10 inch for small home racks, 19 inch for standard ones.",
               "default": "10in",
               "oneOf": [
                 {
@@ -170,6 +178,7 @@
             "units": {
               "type": "integer",
               "title": "Rack units (U)",
+              "description": "Height of the panel. One unit (U) is 44.45 mm.",
               "default": 1,
               "minimum": 1,
               "maximum": 2,
@@ -178,6 +187,7 @@
             "ports": {
               "type": "integer",
               "title": "Number of Keystone ports",
+              "description": "Openings for Keystone jacks. With 2 U they go into two rows when one is not enough.",
               "default": 6,
               "minimum": 1,
               "maximum": 32
@@ -185,6 +195,7 @@
             "thickness": {
               "type": "number",
               "title": "Faceplate thickness",
+              "description": "Thickness of the front plate. Thicker plates bend less. The jacks snap in behind it.",
               "default": 3.0,
               "minimum": 1.8,
               "maximum": 8.0,
@@ -195,6 +206,7 @@
             "rib_depth": {
               "type": "number",
               "title": "Rear stiffening rib depth",
+              "description": "Two ribs along the top and bottom edge that stop the panel from bending. Less than 1.5 mm leaves them out.",
               "default": 10.0,
               "minimum": 0.0,
               "maximum": 25.0,
@@ -217,6 +229,7 @@
             "rack_size": {
               "type": "string",
               "title": "Rack width",
+              "description": "Width of your rack: 10 inch for small home racks, 19 inch for standard ones.",
               "default": "10in",
               "oneOf": [
                 {
@@ -236,6 +249,7 @@
             "units": {
               "type": "integer",
               "title": "Rack units (U)",
+              "description": "Height of the panel. One unit (U) is 44.45 mm.",
               "default": 1,
               "minimum": 1,
               "maximum": 3,
@@ -244,6 +258,7 @@
             "depth": {
               "type": "number",
               "title": "Tray depth",
+              "description": "How far the tray reaches into the rack.",
               "default": 130.0,
               "minimum": 50.0,
               "maximum": 300.0,
@@ -253,6 +268,7 @@
             "thickness": {
               "type": "number",
               "title": "Wall / floor thickness",
+              "description": "Thickness of the front plate, the floor and the side walls.",
               "default": 3.0,
               "minimum": 2.0,
               "maximum": 8.0,
@@ -262,6 +278,7 @@
             "wall_height": {
               "type": "number",
               "title": "Side wall height",
+              "description": "Height of the side walls, including the floor. Cannot be higher than the front plate.",
               "default": 22.0,
               "minimum": 8.0,
               "maximum": 132.0,
@@ -270,12 +287,14 @@
             "vent_floor": {
               "type": "boolean",
               "title": "Floor vent / zip-tie slots",
+              "description": "Slots in the floor for air and cable ties.",
               "default": true,
               "x-solidcraft-section": "Ventilation & front window"
             },
             "window_width": {
               "type": "number",
               "title": "Front device window width (0 = solid)",
+              "description": "Opening in the front plate for the ports or display of your device. Below 10 mm there is no opening.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 438.0,
@@ -284,6 +303,7 @@
             "window_height": {
               "type": "number",
               "title": "Front device window height",
+              "description": "Height of the opening, centred above the floor. Below 8 mm there is no opening.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 124.0,
@@ -306,6 +326,7 @@
             "rack_size": {
               "type": "string",
               "title": "Rack width",
+              "description": "Width of your rack: 10 inch for small home racks, 19 inch for standard ones.",
               "default": "10in",
               "oneOf": [
                 {
@@ -323,6 +344,7 @@
             "units": {
               "type": "integer",
               "title": "Rack units (U)",
+              "description": "Height of the panel. One unit (U) is 44.45 mm.",
               "default": 1,
               "minimum": 1,
               "maximum": 3,
@@ -331,6 +353,7 @@
             "device_width": {
               "type": "number",
               "title": "Device width",
+              "description": "Width of the case between the two ears. Must be less than the width of the rack.",
               "default": 180.0,
               "minimum": 60.0,
               "maximum": 440.0,
@@ -340,6 +363,7 @@
             "ear_depth": {
               "type": "number",
               "title": "Side flange depth",
+              "description": "How far the flanges reach back along the sides of the device.",
               "default": 35.0,
               "minimum": 15.0,
               "maximum": 120.0,
@@ -348,6 +372,7 @@
             "thickness": {
               "type": "number",
               "title": "Thickness",
+              "description": "Thickness of the front plate and of the flange beside the device.",
               "default": 3.5,
               "minimum": 2.0,
               "maximum": 8.0,
@@ -357,6 +382,7 @@
             "device_hole_diameter": {
               "type": "number",
               "title": "Device screw hole diameter",
+              "description": "Two holes in each side flange for the screws into the device. Drill to match if its holes sit elsewhere.",
               "default": 4.3,
               "minimum": 2.5,
               "maximum": 8.0,
@@ -379,6 +405,7 @@
             "rack_size": {
               "type": "string",
               "title": "Rack width",
+              "description": "Width of your rack: 10 inch for small home racks, 19 inch for standard ones.",
               "default": "10in",
               "oneOf": [
                 {
@@ -396,6 +423,7 @@
             "units": {
               "type": "integer",
               "title": "Rack units (U)",
+              "description": "Height of the panel. One unit (U) is 44.45 mm. 60 and 80 mm fans need 2 U, 120 mm fans need 3 U.",
               "default": 1,
               "minimum": 1,
               "maximum": 3,
@@ -404,6 +432,7 @@
             "fan_size": {
               "type": "string",
               "title": "Fan size",
+              "description": "Outer size of the fan. Its opening and screw holes follow from this.",
               "default": "40",
               "oneOf": [
                 {
@@ -428,6 +457,7 @@
             "fan_count": {
               "type": "integer",
               "title": "Fan count (0 = auto max)",
+              "description": "Number of fans side by side. 0 takes as many as fit.",
               "default": 0,
               "minimum": 0,
               "maximum": 10
@@ -435,6 +465,7 @@
             "thickness": {
               "type": "number",
               "title": "Faceplate thickness",
+              "description": "Thickness of the front plate. Thicker plates bend less.",
               "default": 3.0,
               "minimum": 1.8,
               "maximum": 8.0,
@@ -445,6 +476,7 @@
             "rib_depth": {
               "type": "number",
               "title": "Rear stiffening rib depth",
+              "description": "Two ribs along the top and bottom edge that stop the panel from bending. Less than 1.5 mm leaves them out.",
               "default": 8.0,
               "minimum": 0.0,
               "maximum": 25.0,
@@ -453,11 +485,13 @@
             "finger_guard": {
               "type": "boolean",
               "title": "Cross-bar finger guard",
+              "description": "A cross of two bars over each fan opening.",
               "default": true
             },
             "split_halves": {
               "type": "boolean",
               "title": "Split into 2 halves (for 19\" on 220 mm bed)",
+              "description": "Makes a left and a right half with flanges to screw together, for printers with a small bed.",
               "default": false
             }
           },
@@ -477,6 +511,7 @@
             "rack_size": {
               "type": "string",
               "title": "Rack width",
+              "description": "Width of your rack: 10 inch for small home racks, 19 inch for standard ones.",
               "default": "10in",
               "oneOf": [
                 {
@@ -494,6 +529,7 @@
             "units": {
               "type": "integer",
               "title": "Rack units (U)",
+              "description": "Height of the panel. One unit (U) is 44.45 mm.",
               "default": 1,
               "minimum": 1,
               "maximum": 2,
@@ -502,6 +538,7 @@
             "slots": {
               "type": "integer",
               "title": "Cable pass-through slots",
+              "description": "Number of openings for cables, spread over the width of the panel.",
               "default": 8,
               "minimum": 4,
               "maximum": 24,
@@ -510,6 +547,7 @@
             "slot_width": {
               "type": "number",
               "title": "Slot width",
+              "description": "Width of each opening. Many wide openings may not fit on a 10 inch panel.",
               "default": 10.0,
               "minimum": 6.0,
               "maximum": 20.0,
@@ -518,6 +556,7 @@
             "finger_depth": {
               "type": "number",
               "title": "Comb finger depth",
+              "description": "How far the fingers stick out to hold the cables.",
               "default": 35.0,
               "minimum": 15.0,
               "maximum": 60.0,
@@ -526,6 +565,7 @@
             "thickness": {
               "type": "number",
               "title": "Faceplate thickness",
+              "description": "Thickness of the front plate. Thicker plates bend less.",
               "default": 3.0,
               "minimum": 2.0,
               "maximum": 8.0,
@@ -535,6 +575,7 @@
             "split_halves": {
               "type": "boolean",
               "title": "Split into 2 halves (for 19\" on 220 mm bed)",
+              "description": "Makes a left and a right half with flanges to screw together, for printers with a small bed.",
               "default": false
             }
           },
@@ -554,6 +595,7 @@
             "rack_size": {
               "type": "string",
               "title": "Rack width",
+              "description": "Width of your rack: 10 inch for small home racks, 19 inch for standard ones.",
               "default": "10in",
               "oneOf": [
                 {
@@ -571,6 +613,7 @@
             "units": {
               "type": "integer",
               "title": "Rack units (U)",
+              "description": "Height of the panel. One unit (U) is 44.45 mm.",
               "default": 1,
               "minimum": 1,
               "maximum": 2,
@@ -579,6 +622,7 @@
             "board": {
               "type": "string",
               "title": "Board mounting pattern",
+              "description": "Hole spacing of the board. It sets the posts and the opening for the ports.",
               "default": "rpi-full",
               "oneOf": [
                 {
@@ -599,6 +643,7 @@
             "bays": {
               "type": "integer",
               "title": "Number of SBC bays",
+              "description": "Number of boards side by side.",
               "default": 2,
               "minimum": 1,
               "maximum": 4
@@ -606,6 +651,7 @@
             "tray_depth": {
               "type": "number",
               "title": "Carrier tray depth",
+              "description": "How far the tray reaches into the rack.",
               "default": 85.0,
               "minimum": 55.0,
               "maximum": 150.0,
@@ -614,6 +660,7 @@
             "thickness": {
               "type": "number",
               "title": "Thickness",
+              "description": "Thickness of the front plate, the tray and its side ribs.",
               "default": 3.0,
               "minimum": 2.4,
               "maximum": 6.0,
@@ -623,6 +670,7 @@
             "standoff_height": {
               "type": "number",
               "title": "PCB standoff height",
+              "description": "How far the posts lift the board off the tray.",
               "default": 5.0,
               "minimum": 3.0,
               "maximum": 16.0,
@@ -645,6 +693,7 @@
             "rack_size": {
               "type": "string",
               "title": "Rack width",
+              "description": "Width of your rack: 10 inch for small home racks, 19 inch for standard ones.",
               "default": "10in",
               "oneOf": [
                 {
@@ -662,6 +711,7 @@
             "units": {
               "type": "integer",
               "title": "Rail height (U)",
+              "description": "Height of the rail without its mounting tabs. One unit (U) is 44.45 mm and has three holes.",
               "default": 4,
               "minimum": 1,
               "maximum": 12,
@@ -670,6 +720,7 @@
             "screw": {
               "type": "string",
               "title": "Rack screw",
+              "description": "Screw that holds devices in the rack. It sets the holes and the nut slots.",
               "default": "M6",
               "oneOf": [
                 {
@@ -690,6 +741,7 @@
             "hole_style": {
               "type": "string",
               "title": "Rack holes",
+              "description": "Slots hold hex nuts so you can fasten from the front with one hand. Plain holes need a nut held from behind.",
               "default": "nut_trap",
               "oneOf": [
                 {
@@ -705,6 +757,7 @@
             "profile": {
               "type": "string",
               "title": "Profile",
+              "description": "The L-angle has a second leg to the rear and bends less.",
               "default": "flat",
               "oneOf": [
                 {
@@ -720,6 +773,7 @@
             "flange_width": {
               "type": "number",
               "title": "Front flange width",
+              "description": "Width of the front of the rail. An L-angle with M6 screws needs about 20.6 mm.",
               "default": 24.0,
               "minimum": 16.0,
               "maximum": 40.0,
@@ -729,6 +783,7 @@
             "thickness": {
               "type": "number",
               "title": "Thickness",
+              "description": "Thickness of the rail. Nut slots need more: at least 7.7 mm for M6.",
               "default": 8.0,
               "minimum": 3.0,
               "maximum": 12.0,
@@ -738,6 +793,7 @@
             "leg_depth": {
               "type": "number",
               "title": "L-angle leg depth",
+              "description": "How far the second leg reaches to the rear.",
               "default": 20.0,
               "minimum": 10.0,
               "maximum": 60.0,
@@ -750,11 +806,13 @@
             "end_tabs": {
               "type": "boolean",
               "title": "Frame mounting tabs at top and bottom",
+              "description": "Extends the rail at both ends, with a hole each to screw it to your frame.",
               "default": true
             },
             "tab_length": {
               "type": "number",
               "title": "Mounting tab length",
+              "description": "Length added at each end. Must leave 2 mm around the frame hole.",
               "default": 15.0,
               "minimum": 10.0,
               "maximum": 40.0,
@@ -767,6 +825,7 @@
             "frame_hole_diameter": {
               "type": "number",
               "title": "Frame screw hole diameter",
+              "description": "Clearance hole for the screw into your frame. On an L-angle also in the second leg.",
               "default": 4.5,
               "minimum": 3.0,
               "maximum": 8.5,
@@ -779,6 +838,7 @@
             "nut_clearance": {
               "type": "number",
               "title": "Nut slot clearance",
+              "description": "Extra room for the nuts in their slots. Increase it if they do not slide in.",
               "default": 0.3,
               "minimum": 0.0,
               "maximum": 0.8,
