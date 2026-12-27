@@ -4,6 +4,7 @@ mod blank_panel;
 mod cable_comb;
 mod common;
 mod fan_panel;
+mod defaults;
 mod host;
 mod keystone_panel;
 mod rack_ears;
@@ -13,10 +14,11 @@ mod shelf_tray;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
-    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+    wit_bindgen::generate!({ path: "wit", world: "command-dialog-plugin" });
 
     use craft::plugin::{storage, user_storage};
     use craft::plugin::types::{FieldFailure, PluginError};
+    use exports::craft::plugin::dialog_provider;
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
@@ -24,6 +26,7 @@ mod component {
     use crate::cable_comb;
     use crate::common::{self, PlanError, Step};
     use crate::fan_panel;
+    use crate::defaults;
     use crate::host::commands;
     use crate::keystone_panel;
     use crate::rack_ears;
@@ -37,6 +40,16 @@ mod component {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
             commands::start();
             run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
+        }
+    }
+
+    impl dialog_provider::Guest for Plugin {
+        fn update_fields(entry: String, _values: String) -> Result<String, PluginError> {
+            let saved = match user_storage::get(defaults::KEY)? {
+                Some(text) => parse(&text)?,
+                None => Value::Null,
+            };
+            Ok(defaults::patches(&entry, &saved).to_string())
         }
     }
 
@@ -76,8 +89,9 @@ mod component {
     }
 
     fn run_save_defaults(params: &Value) -> Result<String, PluginError> {
-        user_storage::set("defaults", &params.to_string())?;
-        Ok(json!({"saved": true, "defaults": params}).to_string())
+        let saved = defaults::to_store(params).map_err(from_plan)?;
+        user_storage::set(defaults::KEY, &saved.to_string())?;
+        Ok(json!({"saved": true, "defaults": saved}).to_string())
     }
 
     fn is_preview() -> bool {
