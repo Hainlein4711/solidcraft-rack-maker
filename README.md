@@ -102,3 +102,7 @@ Rack Maker is free and open-source (`MIT OR Apache-2.0`). If it saves you time o
 ## Licence
 
 MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).
+
+### Live Docked Panel
+
+![Live Rack BOM Panel in SolidCraft](images/live-panel.png)
