@@ -1,0 +1,14 @@
+{
+  "entry": "rack-sheet",
+  "description": "Generate an A4 Rack Build Sheet Drawing from an existing rack part.",
+  "design": "sample-rack.sc",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "drawing": "Rack Build Sheet",
+        "parts": 1
+      }
+    }
+  }
+}

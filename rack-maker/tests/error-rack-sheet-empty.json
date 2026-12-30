@@ -1,0 +1,8 @@
+{
+  "entry": "rack-sheet",
+  "description": "Refuse generating a Rack Build Sheet when the design has no bodies.",
+  "params": {},
+  "expect": {
+    "error": "invalid_input"
+  }
+}
