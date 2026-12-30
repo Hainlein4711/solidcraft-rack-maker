@@ -1,0 +1,14 @@
+{
+  "entry": "rack-panel",
+  "description": "Open and populate the live Rack BOM panel for an existing rack part.",
+  "design": "sample-rack.sc",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "parts": 1,
+        "screws_and_nuts": 4
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "rack-maker",
   "name": "Rack Maker",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "min_host_version": "0.70.0",
   "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels, fan panels, cable combs, SBC mounts, keystone patch panels, shelf trays, rack ears, and rack rails.",
   "capabilities": [
@@ -9,7 +9,9 @@
     "user-storage@0.1",
     "storage@0.1",
     "dialog@0.1",
-    "forms@0.1"
+    "forms@0.1",
+    "ui@0.1",
+    "design@0.1"
   ],
   "runtime": {
     "module": "rack-maker.wasm",
@@ -48,6 +50,7 @@
           "rack-ears",
           "rails",
           "rack-sheet",
+          "rack-panel",
           "edit-last",
           "save-defaults"
         ],
@@ -927,8 +930,14 @@
               "description": "Millimetres on A4 or Inches on US Letter for the printable build sheet.",
               "default": "mm",
               "oneOf": [
-                { "const": "mm", "title": "Millimetres (A4)" },
-                { "const": "in", "title": "Inches (US Letter)" }
+                {
+                  "const": "mm",
+                  "title": "Millimetres (A4)"
+                },
+                {
+                  "const": "in",
+                  "title": "Inches (US Letter)"
+                }
               ]
             }
           }
@@ -945,9 +954,153 @@
           "x-solidcraft-icon": "icons/edit-last.svg",
           "properties": {}
         }
+      },
+      {
+        "name": "rack-panel",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Live Rack BOM Panel",
+          "x-solidcraft-icon": "icons/rack-panel.svg",
+          "additionalProperties": true,
+          "properties": {}
+        }
+      },
+      {
+        "name": "rack-changed",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {}
+        }
       }
     ],
-    "data_format": 1
+    "data_format": 1,
+    "listeners": [
+      {
+        "entry": "rack-changed",
+        "on": [
+          "design.changed"
+        ]
+      }
+    ],
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "rack-bom",
+          "title": "Rack BOM",
+          "zones": [
+            "bottom",
+            "right"
+          ],
+          "initially_visible": false,
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "group": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "toolbar": [
+                    {
+                      "label": "Refresh",
+                      "icon": null,
+                      "entry": "rack-panel"
+                    },
+                    {
+                      "label": "Build Sheet",
+                      "icon": null,
+                      "entry": "rack-sheet"
+                    },
+                    {
+                      "label": "Edit Last",
+                      "icon": null,
+                      "entry": "edit-last"
+                    }
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/parts",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "part",
+                        "label": "Part",
+                        "unit": null
+                      },
+                      {
+                        "key": "rack",
+                        "label": "Rack",
+                        "unit": null
+                      },
+                      {
+                        "key": "u",
+                        "label": "U",
+                        "unit": null
+                      },
+                      {
+                        "key": "width",
+                        "label": "Width",
+                        "unit": "length"
+                      },
+                      {
+                        "key": "depth",
+                        "label": "Depth",
+                        "unit": "length"
+                      },
+                      {
+                        "key": "height",
+                        "label": "Height",
+                        "unit": "length"
+                      }
+                    ],
+                    "select": "none",
+                    "on_select": null,
+                    "on_edit": null
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "form": {
+                    "bind": "/summary",
+                    "fields": [
+                      {
+                        "key": "state",
+                        "label": "Status",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      },
+                      {
+                        "key": "totals",
+                        "label": "Hardware",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workspaces": []
+    }
   },
   "updates": {
     "github": "Hainlein4711/solidcraft-rack-maker"
