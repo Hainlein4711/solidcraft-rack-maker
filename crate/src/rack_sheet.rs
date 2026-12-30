@@ -9,18 +9,33 @@ pub const NAME: &str = "Rack Build Sheet";
 const TITLE_CAP: f64 = 5.0;
 const CAP: f64 = 3.0;
 const A4_HEIGHT: f64 = 297.0;
-const LINES: usize = 44;
+const LETTER_HEIGHT: f64 = 279.4;
+const LINES: usize = 40;
 const MAX_SHEETS: usize = 25;
 
-const COLUMNS: [(&str, f64, &str); 5] = [
-    ("Item", 24.0, "right"),
-    ("Part", 32.0, "left"),
-    ("Rack", 118.0, "right"),
-    ("U", 134.0, "right"),
-    ("Size (W x D x H mm)", 190.0, "right"),
-];
+type Column = (&'static str, f64, &'static str);
 
-type Line = [String; COLUMNS.len()];
+fn columns(inches: bool) -> [Column; 5] {
+    if inches {
+        [
+            ("Item", 24.0, "right"),
+            ("Part", 32.0, "left"),
+            ("Rack", 118.0, "right"),
+            ("U", 134.0, "right"),
+            ("Size (W x D x H in)", 190.0, "right"),
+        ]
+    } else {
+        [
+            ("Item", 24.0, "right"),
+            ("Part", 32.0, "left"),
+            ("Rack", 118.0, "right"),
+            ("U", 134.0, "right"),
+            ("Size (W x D x H mm)", 190.0, "right"),
+        ]
+    }
+}
+
+type Line = [String; 5];
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct RackPart {
@@ -44,6 +59,22 @@ fn fmt1(v: f64) -> String {
         format!("{}", r.round() as i64)
     } else {
         format!("{r:.1}")
+    }
+}
+
+fn fmt_dim(mm: f64, inches: bool) -> String {
+    if inches {
+        let v = (mm / 25.4 * 100.0).round() / 100.0;
+        if (v - v.round()).abs() < 1e-6 {
+            format!("{}", v.round() as i64)
+        } else {
+            format!("{v:.2}")
+                .trim_end_matches('0')
+                .trim_end_matches('.')
+                .to_string()
+        }
+    } else {
+        fmt1(mm)
     }
 }
 
@@ -112,6 +143,7 @@ pub fn steps(
     parts: &[RackPart],
     design: &str,
     name: &str,
+    inches: bool,
 ) -> Result<Vec<(&'static str, Value)>, PlanError> {
     if parts.is_empty() {
         return Err(field(
@@ -127,14 +159,24 @@ pub fn steps(
             short_name,
             p.rack_class.clone(),
             format!("{}U", p.u_est),
-            format!("{} x {} x {}", fmt1(p.size[0]), fmt1(p.size[1]), fmt1(p.size[2])),
+            format!(
+                "{} x {} x {}",
+                fmt_dim(p.size[0], inches),
+                fmt_dim(p.size[1], inches),
+                fmt_dim(p.size[2], inches)
+            ),
         ]);
     }
     lines.push(Line::default());
     let screws = parts.len() * 4;
+    let hw_label = if inches {
+        "#10-32 / M6 screws & cage nuts"
+    } else {
+        "M6 screws & cage nuts"
+    };
     lines.push([
         "Total".into(),
-        format!("{} parts | Est. {} M6 screws & cage nuts", parts.len(), screws),
+        format!("{} parts | Est. {} {hw_label}", parts.len(), screws),
         String::new(),
         String::new(),
         String::new(),
@@ -152,6 +194,13 @@ pub fn steps(
         d => format!("{NAME}: {}", d.chars().take(45).collect::<String>()),
     };
 
+    let (paper_size, page_height) = if inches {
+        (json!({"custom": {"sides_mm": [215.9, 279.4]}}), LETTER_HEIGHT)
+    } else {
+        (json!({"standard": "a4"}), A4_HEIGHT)
+    };
+    let cols = columns(inches);
+
     let mut out = Vec::new();
     for (i, page) in lines.chunks(LINES).enumerate() {
         let sheet = format!("{NAME} {}", i + 1);
@@ -164,7 +213,7 @@ pub fn steps(
                     "reply": "short",
                     "first_sheet_name": sheet,
                     "first_sheet_paper": {
-                        "size": {"standard": "a4"},
+                        "size": paper_size,
                         "orientation": "portrait"
                     },
                     "omit_first_sheet_title_block": true,
@@ -186,20 +235,21 @@ pub fn steps(
                 }),
             )
         };
-        out.push(note(17.0, A4_HEIGHT - 20.0, TITLE_CAP, "left", title.clone()));
+        out.push(note(17.0, page_height - 20.0, TITLE_CAP, "left", title.clone()));
         out.push(note(
             17.0,
-            A4_HEIGHT - 28.0,
+            page_height - 28.0,
             CAP,
             "left",
             format!(
-                "Parts: {} | Est. M6 hardware: {} sets | Sheet {} of {sheets}.",
+                "Parts: {} | Est. {} hardware: {} sets | Sheet {} of {sheets}.",
                 parts.len(),
+                if inches { "#10-32 / M6" } else { "M6" },
                 screws,
                 i + 1,
             ),
         ));
-        for (c, (head, x, align)) in COLUMNS.iter().enumerate() {
+        for (c, (head, x, align)) in cols.iter().enumerate() {
             let cells = page
                 .iter()
                 .map(|l| if l[c].is_empty() { "\u{a0}" } else { l[c].as_str() });
@@ -207,7 +257,7 @@ pub fn steps(
             let middle = page.len() as f64 * CAP * 5.0 / 6.0;
             out.push(note(
                 *x,
-                A4_HEIGHT - 37.0 - middle,
+                page_height - 37.0 - middle,
                 CAP,
                 align,
                 text.join("\n"),
@@ -233,7 +283,33 @@ mod tests {
         assert_eq!(parts.len(), 1);
         assert_eq!(parts[0].rack_class, "10\"");
         assert_eq!(parts[0].u_est, 1);
-        let cmds = steps(&parts, "Homelab", NAME).unwrap();
+        let cmds = steps(&parts, "Homelab", NAME, false).unwrap();
         assert_eq!(cmds[0].0, "drawing.create");
+        assert_eq!(cmds[0].1["first_sheet_paper"]["size"]["standard"], "a4");
+    }
+
+    #[test]
+    fn builds_rack_sheet_in_inches_on_letter() {
+        let measure = json!({
+            "bodies": [{
+                "name": "19in 1U Blank Panel",
+                "bbox": {"min": [0.0, 0.0, 0.0], "max": [482.6, 44.45, 12.7]}
+            }]
+        });
+        let parts = parts_from_measure(&measure);
+        assert_eq!(parts[0].rack_class, "19\"");
+        let cmds = steps(&parts, "Homelab", NAME, true).unwrap();
+        assert_eq!(
+            cmds[0].1["first_sheet_paper"]["size"]["custom"]["sides_mm"],
+            json!([215.9, 279.4])
+        );
+        let notes: Vec<&str> = cmds
+            .iter()
+            .filter(|(c, _)| *c == "drawing.note.add")
+            .filter_map(|(_, v)| v["content"].as_str())
+            .collect();
+        assert!(notes[1].contains("#10-32 / M6"));
+        assert!(notes[6].contains("Size (W x D x H in)"));
+        assert!(notes[6].contains("19 x 1.75 x 0.5"));
     }
 }

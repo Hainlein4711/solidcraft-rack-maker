@@ -67,7 +67,7 @@ mod component {
             "cable-comb" => run_comb(&params),
             "sbc-mount" => run_sbc(&params),
             "rails" => run_rails(&params),
-            "rack-sheet" => run_rack_sheet(),
+            "rack-sheet" => run_rack_sheet(&params),
             "edit-last" => run_edit_last(),
             "save-defaults" => run_save_defaults(&params),
             other => Err(invalid("entry", format!("unknown entry: {other}"))),
@@ -101,7 +101,9 @@ mod component {
         Ok(json!({"saved": true, "defaults": saved}).to_string())
     }
 
-    fn run_rack_sheet() -> Result<String, PluginError> {
+    fn run_rack_sheet(params: &Value) -> Result<String, PluginError> {
+        let units = common::choice(params, "units", "mm", &["mm", "in"]).map_err(from_plan)?;
+        let inches = units == "in";
         let measure = parse(&commands::run("inspect.measure", r#"{"summary":true}"#)?)?;
         let parts = rack_sheet::parts_from_measure(&measure);
         let design = parse(&commands::run(
@@ -111,12 +113,13 @@ mod component {
         let drawings = parse(&commands::run("drawing.list", "{}")?)?;
         let name = rack_sheet::unique_name(&drawings, rack_sheet::NAME);
         let title = design.get("name").and_then(Value::as_str).unwrap_or_default();
-        for (cmd, call) in rack_sheet::steps(&parts, title, &name).map_err(from_plan)? {
+        for (cmd, call) in rack_sheet::steps(&parts, title, &name, inches).map_err(from_plan)? {
             commands::run(cmd, &call.to_string())?;
         }
         commands::run("drawing.close", "{}")?;
         Ok(json!({
             "drawing": name,
+            "units": units,
             "parts": parts.len(),
             "screws_and_nuts": parts.len() * 4,
         })

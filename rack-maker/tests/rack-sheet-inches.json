@@ -1,0 +1,17 @@
+{
+  "entry": "rack-sheet",
+  "description": "Generate a US Letter Rack Build Sheet Drawing in inches from an existing rack part.",
+  "design": "sample-rack.sc",
+  "params": {
+    "units": "in"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "drawing": "Rack Build Sheet",
+        "units": "in",
+        "parts": 1
+      }
+    }
+  }
+}

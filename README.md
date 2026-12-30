@@ -28,7 +28,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `rack-maker.shelf-tray` | 10" or 19" (`1U`–`3U`) rack shelf tray with ventilated floor, side walls, and optional front device cutout window. |
 | `rack-maker.rack-ears` | Pair of left and right rack-mount adapter ears for custom-width switches, routers, or mini PCs. |
 | `rack-maker.rails` | 10" or 19" (`1U`–`12U`) vertical rack rail with the EIA-310 hole pattern (three holes per U) for `M6`, `M5`, or `10-32` screws, with captive side-insertion hex-nut slots or plain clearance holes, an optional L-angle rear leg, and frame mounting tabs at both ends. |
-| `rack-maker.rack-sheet` | **Rack Build Sheet & BOM** — Generates a printable A4 Drawing sheet listing all rack parts, estimated U heights, dimensions, and suggested M6 hardware counts. |
+| `rack-maker.rack-sheet` | **Rack Build Sheet & BOM** — Generates a printable A4 (mm) or US Letter (inches) Drawing sheet listing all rack parts, estimated U heights, dimensions, and suggested hardware counts. |
 | `rack-maker.edit-last` | **Edit Last Part** — Reopens the dialog of the last created rack part pre-filled with its previous parameters. |
 | `rack-maker.save-defaults` | **Save Defaults** | Saves your rack width (`10in` / `19in`) and panel thickness. The other tools start with these values in every design; rack ears and rails keep their own thickness. |
 

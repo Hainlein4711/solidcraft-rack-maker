@@ -1,7 +1,7 @@
 {
   "id": "rack-maker",
   "name": "Rack Maker",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "min_host_version": "0.70.0",
   "description": "Parametric 10-inch and 19-inch EIA-310 homelab rack hardware: blank/vented panels, fan panels, cable combs, SBC mounts, keystone patch panels, shelf trays, rack ears, and rack rails.",
   "capabilities": [
@@ -920,7 +920,18 @@
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Create Build Sheet",
           "x-solidcraft-icon": "icons/rack-sheet.svg",
-          "properties": {}
+          "properties": {
+            "units": {
+              "type": "string",
+              "title": "Sheet units",
+              "description": "Millimetres on A4 or Inches on US Letter for the printable build sheet.",
+              "default": "mm",
+              "oneOf": [
+                { "const": "mm", "title": "Millimetres (A4)" },
+                { "const": "in", "title": "Inches (US Letter)" }
+              ]
+            }
+          }
         }
       },
       {
